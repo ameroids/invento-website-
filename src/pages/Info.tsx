@@ -1,0 +1,362 @@
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { ShieldCheck, Sparkles, Users, Factory, ArrowRight } from 'lucide-react'
+import { SITE } from '../data/categories'
+import { Customer } from '../data/products'
+import { waLink, generalMessage } from '../utils/whatsapp'
+const Page = ({ t, children }: { t: string; children: React.ReactNode }) => { document.title = `${t} | INVENTO Coats`; return <div className="wrap sec info"><h1 className="h1s">{t}</h1>{children}</div> }
+export const About = () => {
+  document.title = 'About INVENTO | INVENTO Coats'
+  const [actPanel, setActPanel] = useState(0)
+  const values = [
+    { n: '01', title: 'Quality', color: '#e53935', desc: 'Coating that performs consistently, batch after batch and coat after coat.' },
+    { n: '02', title: 'Innovation', color: '#fb8c00', desc: 'Formulations that keep evolving, so surfaces stay protected and spaces look their best.' },
+    { n: '03', title: 'Reliability', color: '#00acc1', desc: 'Products and supply you can plan a project around, every time.' },
+    { n: '04', title: 'Operational discipline', color: '#1e88e5', desc: 'Process-led manufacturing, from raw material to the finished can.' },
+  ]
+  const founders = [
+    { name: 'Founder Name 1', role: 'Co-Founder & Managing Director', img: '/images/founder-1.jpg', color: '#e53935', rot: '-5deg' },
+    { name: 'Founder Name 2', role: 'Co-Founder & Operations Head', img: '/images/founder-2.jpg', color: '#fb8c00', rot: '2deg' },
+    { name: 'Founder Name 3', role: 'Co-Founder & R&D Lead', img: '/images/founder-3.jpg', color: '#1e88e5', rot: '-3deg' },
+  ]
+  return (
+    <>
+      <section className="ab-hero">
+        <div className="ab-blob b1" /><div className="ab-blob b2" /><div className="ab-blob b3" />
+        <div className="wrap" style={{ position: 'relative' }}>
+          <span className="hero2-tag"><b />Manufactured by {SITE.maker} · Amravati</span>
+          <h1 className="ab-h1">
+            <small>About</small>
+            <span className="ab-paint">INVENTO<b>INVENTO</b></span>
+          </h1>
+          <p className="lead" style={{ color: '#cbd5e1', maxWidth: 640 }}>
+            <strong style={{ color: '#fb8c00' }}>INVENTO Coats</strong> is a paints and coating solutions brand manufactured by {SITE.maker}, Amravati. We focus on quality, innovation, reliability and operational discipline.
+          </p>
+        </div>
+        <div className="hero2-wave" aria-hidden="true">
+          <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+            <path fill="#f4f7fb" d="M0 44C120 8 240 0 360 16c140 20 190 54 340 54s220-44 360-55c130-9 250 12 380 36v29H0z" />
+          </svg>
+        </div>
+      </section>
+
+      <section className="wrap sec">
+        <span className="tag">What we stand for</span>
+        <h2>Four things we never compromise on.</h2>
+        <div className="ab-panels">
+          {values.map((v, i) => (
+            <div
+              key={v.n}
+              className={`ab-pn ${actPanel === i ? 'act' : ''}`}
+              style={{ background: v.color }}
+              onMouseEnter={() => setActPanel(i)}
+              onClick={() => setActPanel(i)}
+            >
+              <div className="ab-n">{v.n}</div>
+              <div>
+                <h3>{v.title}</h3>
+                <p>{v.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="wrap sec" style={{ textAlign: 'center', paddingTop: 10 }}>
+        <span className="tag">Founders</span>
+        <h2>The minds behind INVENTO.</h2>
+        <div className="ab-chips">
+          {founders.map((f) => (
+            <div key={f.name} className="ab-chip ab-founder-chip" style={{ '--rot': f.rot } as React.CSSProperties}>
+              <div className="ab-chip-c" style={{ background: f.color }}>
+                <img src={f.img} alt={f.name} className="ab-founder-img" />
+              </div>
+              <div className="ab-chip-t">{f.name}<span>{f.role}</span></div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="wrap sec">
+        <div className="ab-made">
+          <div className="ab-card">
+            <img src="/images/paints.jpg" alt="INVENTO Paints Manufacturing" className="ab-made-img" />
+            <h3 style={{ marginTop: 18 }}>Manufactured by {SITE.maker}</h3>
+            <p className="mut" style={{ lineHeight: 1.7 }}>
+              From high-opacity acrylic emulsions and functional wall paints to primers, wood finishes, and industrial thinners, every product reflects our commitment to process discipline.
+            </p>
+            <div className="row">
+              <Link to="/products" className="btn spectrum">Explore Products <ArrowRight size={16} /></Link>
+            </div>
+          </div>
+          <div className="ab-card ab-addr">
+            <small>Manufacturing &amp; Head Office</small>
+            <h3>{SITE.maker}</h3>
+            <p>{SITE.address}</p>
+            <div className="ab-road"><i /></div>
+            <small style={{ marginTop: 14, opacity: 0.75 }}>Inventing Tomorrow, Today!</small>
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}
+export const Industries = () => <Page t="Industries and applications"><ul className="plain"><li>Construction and infrastructure</li><li>Residential and commercial spaces</li><li>Industrial applications</li><li>Furniture and woodworking</li><li>Surface maintenance and protection</li></ul></Page>
+export const Manufacturing = () => {
+  document.title = 'Manufacturing | INVENTO Coats'
+  const [stage, setStage] = useState(0)
+
+  const stages = [
+    { n: '01', title: 'Raw materials', color: '#e53935', fillY: 205, desc: 'Pigments, resins and additives are selected and checked before they go into production.' },
+    { n: '02', title: 'Dispersion & mixing', color: '#fb8c00', fillY: 140, desc: 'The ingredients are blended and ground into a smooth, uniform base.' },
+    { n: '03', title: 'Colour matching', color: '#00acc1', fillY: 75, desc: 'Shades are matched to the standard so every batch looks the same as the last.' },
+    { n: '04', title: 'Quality checks', color: '#1e88e5', fillY: 12, desc: 'Samples are tested for consistency before a batch is approved.' },
+  ]
+
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll('.mfg-st'))
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            const idx = Number((e.target as HTMLElement).dataset.idx)
+            if (!Number.isNaN(idx)) setStage(idx)
+          }
+        })
+      },
+      { threshold: 0.55 }
+    )
+    els.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [])
+
+  const active = stages[stage]
+
+  return (
+    <>
+      <section className="ab-hero">
+        <div className="ab-blob b1" /><div className="ab-blob b2" /><div className="ab-blob b3" />
+        <div className="wrap" style={{ position: 'relative' }}>
+          <span className="tag" style={{ color: '#fb8c00' }}>Manufacturing</span>
+          <h1 className="ct-h1">
+            PRECISION IN
+            <br />
+            <em>EVERY PROCESS.</em>
+          </h1>
+          <p className="lead" style={{ color: '#cbd5e1', maxWidth: 600 }}>
+            We aim for process discipline, consistent products and continuous improvement, with customer satisfaction as the measure.
+          </p>
+        </div>
+        <div className="hero2-wave" aria-hidden="true">
+          <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+            <path fill="#f4f7fb" d="M0 44C120 8 240 0 360 16c140 20 190 54 340 54s220-44 360-55c130-9 250 12 380 36v29H0z" />
+          </svg>
+        </div>
+      </section>
+
+      <div className="mfg-tick" aria-hidden="true">
+        <div>
+          <span>RAW MATERIALS</span><span>DISPERSION &amp; MIXING</span><span>COLOUR MATCHING</span><span>QUALITY CHECKS</span>
+          <span>RAW MATERIALS</span><span>DISPERSION &amp; MIXING</span><span>COLOUR MATCHING</span><span>QUALITY CHECKS</span>
+        </div>
+      </div>
+
+      <section className="wrap sec">
+        <span className="tag">From raw material to finished can</span>
+        <h2>Watch a batch come to life.</h2>
+        <p className="lead">Scroll through the stages. The tank fills, and the colour changes, as each step is completed.</p>
+
+        <div className="mfg-proc">
+          <div className="mfg-can">
+            <svg viewBox="0 0 320 400">
+              <defs>
+                <clipPath id="mfg-in"><rect x="50" y="86" width="220" height="276" rx="14" /></clipPath>
+                <linearGradient id="mfg-gl" x1="0" x2="1">
+                  <stop offset="0" stopColor="#fff" stopOpacity=".55" />
+                  <stop offset=".25" stopColor="#fff" stopOpacity="0" />
+                  <stop offset=".8" stopColor="#000" stopOpacity="0" />
+                  <stop offset="1" stopColor="#000" stopOpacity=".14" />
+                </linearGradient>
+              </defs>
+              <rect x="50" y="86" width="220" height="276" rx="14" fill="#e9eef9" />
+              <g clipPath="url(#mfg-in)">
+                <g className="mfg-liq" style={{ transform: `translateY(${active.fillY}px)` }}>
+                  <g transform="translate(50 86)">
+                    <g className="mfg-wv">
+                      <path fill={active.color} d="M0 12Q55-4 110 12T220 12T330 12T440 12V320H0Z" />
+                    </g>
+                  </g>
+                </g>
+              </g>
+              <rect x="50" y="86" width="220" height="276" rx="14" fill="url(#mfg-gl)" stroke="#071126" strokeWidth="5" />
+              <rect x="36" y="70" width="248" height="26" rx="10" fill="#071126" />
+              <rect x="36" y="354" width="248" height="22" rx="10" fill="#071126" />
+              <rect x="85" y="195" width="150" height="84" rx="14" fill="#fff" opacity=".92" />
+              <text x="160" y="232" textAnchor="middle" fontFamily="Cormorant Garamond, serif" fontWeight="900" fontSize="26" fill="#071126">INVENTO</text>
+              <text x="160" y="255" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontWeight="800" fontSize="10" letterSpacing="3" fill="#071126" opacity=".55">COATS</text>
+              <path d="M78 70v-26q82-34 164 0v26" fill="none" stroke="#071126" strokeWidth="6" strokeLinecap="round" />
+            </svg>
+            <div className="mfg-lbl" style={{ color: active.color }}>
+              Stage {active.n} · {active.title}
+            </div>
+          </div>
+
+          <div className="mfg-steps">
+            {stages.map((s, i) => (
+              <div
+                key={s.n}
+                data-idx={i}
+                className={`mfg-st ${stage === i ? 'on' : ''}`}
+                style={{ '--sc': s.color } as React.CSSProperties}
+                onClick={() => setStage(i)}
+              >
+                <div className="mfg-n">{s.n}</div>
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}
+export function Contact() {
+  document.title = 'Contact | INVENTO Coats'
+  const [c, setC] = useState<Customer>({})
+  const [who, setWho] = useState('')
+  const [ac, setAc] = useState('#e53935')
+  const [err, setErr] = useState('')
+
+  const roles = [
+    { label: 'Home owner', color: '#e53935' },
+    { label: 'Dealer', color: '#fb8c00' },
+    { label: 'Distributor', color: '#00acc1' },
+    { label: 'Contractor', color: '#1e88e5' },
+    { label: 'Industrial buyer', color: '#8e24aa' },
+  ]
+
+  const drips = Array.from({ length: 18 }, (_, i) => ({
+    left: `${2 + i * 5.4}%`,
+    width: `${10 + (i % 4) * 3}px`,
+    h: `${22 + ((i * 19) % 58)}px`,
+    delay: `${0.15 + (i % 5) * 0.22}s`,
+    bg: i % 3 === 0 ? roles[i % roles.length].color : '#071126',
+  }))
+
+  const handleSend = () => {
+    if (!c.name?.trim() && !c.contact?.trim() && !c.message?.trim()) {
+      setErr('Please enter your name, contact number, or a message.')
+      return
+    }
+    setErr('')
+    const text = [
+      who && `Role: ${who}`,
+      c.name && `Name: ${c.name}`,
+      c.contact && `Contact: ${c.contact}`,
+      c.message,
+    ]
+      .filter(Boolean)
+      .join('\n')
+    window.open(waLink(generalMessage(text || undefined)), '_blank', 'noopener,noreferrer')
+  }
+
+  return (
+    <>
+      <section className="ct-hero">
+        <div className="ab-blob b1" /><div className="ab-blob b2" /><div className="ab-blob b3" />
+        <div className="wrap" style={{ position: 'relative' }}>
+          <span className="tag" style={{ color: '#fb8c00' }}>Contact</span>
+          <h1 className="ct-h1">
+            Let’s colour
+            <br />
+            your next <em>project.</em>
+          </h1>
+          <p className="lead" style={{ color: '#cbd5e1', maxWidth: 560 }}>
+            Tell us what you’re painting, protecting or building. We’ll reply on WhatsApp.
+          </p>
+        </div>
+        <div className="ct-drips" aria-hidden="true">
+          {drips.map((d, i) => (
+            <i
+              key={i}
+              style={{
+                left: d.left,
+                width: d.width,
+                '--h': d.h,
+                animationDelay: d.delay,
+                background: d.bg,
+              } as React.CSSProperties}
+            />
+          ))}
+        </div>
+        <div className="ct-band" />
+      </section>
+
+      <section className="wrap ct-main" style={{ '--ac': ac } as React.CSSProperties}>
+        <div className="ct-info">
+          <div className="ct-ic" style={{ '--c': '#e53935' } as React.CSSProperties}>
+            <div className="ct-ico">📍</div>
+            <div><small>Visit us</small><b>{SITE.address}</b></div>
+          </div>
+          <a className="ct-ic" href={`mailto:${SITE.email}`} style={{ '--c': '#fb8c00' } as React.CSSProperties}>
+            <div className="ct-ico">✉️</div>
+            <div><small>Email</small><b>{SITE.email}</b></div>
+          </a>
+          <a className="ct-ic" href={waLink(generalMessage())} target="_blank" rel="noreferrer" style={{ '--c': '#00acc1' } as React.CSSProperties}>
+            <div className="ct-ico">💬</div>
+            <div><small>WhatsApp</small><b>{SITE.whatsappDisplay}</b></div>
+          </a>
+        </div>
+
+        <div className="ct-form">
+          <h2>Send us a message</h2>
+          <p className="mut" style={{ marginBottom: 20 }}>It opens WhatsApp with your message ready to send.</p>
+
+          <div className="ct-who">
+            <span className="ct-who-lbl">I am a</span>
+            {roles.map((r) => (
+              <button
+                key={r.label}
+                type="button"
+                className={who === r.label ? 'on' : ''}
+                style={{ '--c': r.color } as React.CSSProperties}
+                onClick={() => {
+                  const next = who === r.label ? '' : r.label
+                  setWho(next)
+                  setAc(next ? r.color : '#e53935')
+                }}
+              >
+                {r.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="ct-row">
+            <div className="ct-f">
+              <input id="ct-name" placeholder=" " value={c.name ?? ''} onChange={(e) => setC({ ...c, name: e.target.value })} />
+              <label htmlFor="ct-name">Name</label>
+            </div>
+            <div className="ct-f">
+              <input id="ct-phone" placeholder=" " inputMode="tel" value={c.contact ?? ''} onChange={(e) => setC({ ...c, contact: e.target.value })} />
+              <label htmlFor="ct-phone">Contact number</label>
+            </div>
+          </div>
+
+          <div className="ct-f">
+            <textarea id="ct-msg" placeholder=" " value={c.message ?? ''} onChange={(e) => setC({ ...c, message: e.target.value })} />
+            <label htmlFor="ct-msg">Message</label>
+          </div>
+
+          {err && <div className="err" style={{ marginBottom: 10 }}>{err}</div>}
+          <button type="button" className="ct-send" onClick={handleSend}>
+            Send on WhatsApp →
+          </button>
+          <p className="mut" style={{ textAlign: 'center', fontSize: '0.8rem', marginTop: 12 }}>
+            Your details go straight to WhatsApp. Nothing is stored on this page.
+          </p>
+        </div>
+      </section>
+    </>
+  )
+}
