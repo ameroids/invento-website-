@@ -82,11 +82,6 @@ export default function Layout({ children }: { children: ReactNode }) {
       >
         <MessageCircle />
       </a>
-      {toast && (
-        <div className="toast" role="status">
-          {toast} · <Link to="/cart">View selection</Link>
-        </div>
-      )}
 
       <footer className="ft-wrap">
         <div className="ft-line">

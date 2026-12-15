@@ -26,7 +26,8 @@ html {
   scroll-behavior: smooth;
 }
 
-.ct-page {
+.ct-hero,
+.ct-main {
   overflow-x: clip;
 }
 
@@ -2479,7 +2480,8 @@ label {
   background: var(--navy);
   color: #fff;
   padding: 96px 0 92px;
-  overflow: visible;
+  overflow-x: clip;
+  overflow-y: visible;
   z-index: 2;
 }
 
