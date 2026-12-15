@@ -2154,6 +2154,71 @@ label {
   overflow: hidden;
 }
 
+.ab-hero-scroll {
+  position: relative;
+  height: 260vh;
+}
+
+.ab-hero-scroll .ab-hero {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.ab-hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.ab-hero-art {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ab-hero-art img {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  border-radius: 24px;
+  mix-blend-mode: lighten;
+  filter: drop-shadow(0 18px 42px rgba(245, 124, 0, 0.22));
+  animation: abFloat 4.5s ease-in-out infinite;
+}
+
+@keyframes abFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1.12);
+  }
+  50% {
+    transform: translateY(-12px) scale(1.15);
+  }
+}
+
+@media (max-width: 900px) {
+  .ab-hero-scroll {
+  position: relative;
+  height: 260vh;
+}
+
+.ab-hero-scroll .ab-hero {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.ab-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
 .ab-blob {
   position: absolute;
   border-radius: 50%;
@@ -3442,7 +3507,9 @@ label {
   height: 0;
   border-radius: 0 0 12px 12px;
   background: var(--c);
-  animation: ftGrow 1.8s cubic-bezier(0.3, 0.8, 0.3, 1) forwards;
+}
+.ft-drips.ft-drips-go i {
+  animation: ftGrow 3.6s cubic-bezier(0.3, 0.8, 0.3, 1) infinite;
   animation-delay: var(--d);
 }
 .ft-drips i::after {
@@ -3455,7 +3522,11 @@ label {
   background: var(--c);
   transform: translateX(-50%);
 }
-@keyframes ftGrow { to { height: var(--h); } }
+@keyframes ftGrow {
+  0% { height: 0; }
+  40%, 75% { height: var(--h); }
+  100% { height: 0; }
+}
 
 .ft-main {
   max-width: 1250px;

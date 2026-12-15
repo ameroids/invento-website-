@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import AboutHeroCanvas from '../components/AboutHeroCanvas'
 import { ShieldCheck, Sparkles, Users, Factory, ArrowRight } from 'lucide-react'
 import { SITE } from '../data/categories'
 import { Customer } from '../data/products'
@@ -8,6 +9,26 @@ const Page = ({ t, children }: { t: string; children: React.ReactNode }) => { do
 export const About = () => {
   document.title = 'About INVENTO | INVENTO Coats'
   const [actPanel, setActPanel] = useState(0)
+  const [heroProgress, setHeroProgress] = useState(0)
+  const heroWrapRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const onScroll = () => {
+      const el = heroWrapRef.current
+      if (!el) return
+      const rect = el.getBoundingClientRect()
+      const total = el.offsetHeight - window.innerHeight
+      if (total <= 0) {
+        setHeroProgress(1)
+        return
+      }
+      const p = Math.max(0, Math.min(1, -rect.top / total))
+      setHeroProgress(p)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
   const values = [
     { n: '01', title: 'Quality', color: '#e53935', desc: 'Coating that performs consistently, batch after batch and coat after coat.' },
     { n: '02', title: 'Innovation', color: '#fb8c00', desc: 'Formulations that keep evolving, so surfaces stay protected and spaces look their best.' },
@@ -21,17 +42,23 @@ export const About = () => {
   ]
   return (
     <>
-      <section className="ab-hero">
+      <div ref={heroWrapRef} className="ab-hero-scroll">
+        <section className="ab-hero">
         <div className="ab-blob b1" /><div className="ab-blob b2" /><div className="ab-blob b3" />
-        <div className="wrap" style={{ position: 'relative' }}>
-          <span className="hero2-tag"><b />Manufactured by {SITE.maker} · Amravati</span>
-          <h1 className="ab-h1">
-            <small>About</small>
-            <span className="ab-paint">INVENTO<b>INVENTO</b></span>
-          </h1>
-          <p className="lead" style={{ color: '#cbd5e1', maxWidth: 640 }}>
-            <strong style={{ color: '#fb8c00' }}>INVENTO Coats</strong> is a paints and coating solutions brand manufactured by {SITE.maker}, Amravati. We focus on quality, innovation, reliability and operational discipline.
-          </p>
+        <div className="wrap ab-hero-grid" style={{ position: 'relative' }}>
+          <div>
+            <span className="hero2-tag"><b />Manufactured by {SITE.maker} · Amravati</span>
+            <h1 className="ab-h1">
+              <small>About</small>
+              <span className="ab-paint">INVENTO<b>INVENTO</b></span>
+            </h1>
+            <p className="lead" style={{ color: '#cbd5e1', maxWidth: 640 }}>
+              <strong style={{ color: '#fb8c00' }}>INVENTO Coats</strong> is a paints and coating solutions brand manufactured by {SITE.maker}, Amravati. We focus on quality, innovation, reliability and operational discipline.
+            </p>
+          </div>
+          <div className="ab-hero-art">
+            <AboutHeroCanvas progress={heroProgress} />
+          </div>
         </div>
         <div className="hero2-wave" aria-hidden="true">
           <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
@@ -39,6 +66,7 @@ export const About = () => {
           </svg>
         </div>
       </section>
+      </div>
 
       <section className="wrap sec">
         <span className="tag">What we stand for</span>

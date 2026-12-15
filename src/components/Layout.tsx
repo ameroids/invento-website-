@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useState } from 'react'
+import { ReactNode, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, X, ShoppingBag, MessageCircle, Paintbrush } from 'lucide-react'
 import { useCart } from '../context/CartContext'
@@ -17,8 +17,27 @@ const nav: [string, string][] = [
 export default function Layout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [ftVisible, setFtVisible] = useState(false)
+  const ftRef = useRef<HTMLElement>(null)
   const { units, toast, openDrawer } = useCart()
   const loc = useLocation()
+
+  useEffect(() => {
+    const el = ftRef.current
+    if (!el) return
+    setFtVisible(false)
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setFtVisible(true)
+          obs.disconnect()
+        }
+      },
+      { threshold: 0.15 }
+    )
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [loc.pathname])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -83,9 +102,9 @@ export default function Layout({ children }: { children: ReactNode }) {
         <MessageCircle />
       </a>
 
-      <footer className="ft-wrap">
+      <footer ref={ftRef} className="ft-wrap">
         <div className="ft-line">
-          <div className="ft-drips" aria-hidden="true">
+          <div className={`ft-drips${ftVisible ? ' ft-drips-go' : ''}`} aria-hidden="true">
             {Array.from({ length: 16 }, (_, i) => {
               const cols = ['#e53935', '#fb8c00', '#fdd835', '#43a047', '#00acc1', '#1e88e5', '#8e24aa']
               return (
