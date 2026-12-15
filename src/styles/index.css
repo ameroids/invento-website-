@@ -24,6 +24,14 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
 }
 
 body {
@@ -3541,4 +3549,29 @@ label {
 }
 @media (max-width: 560px) {
   .ft-main { grid-template-columns: 1fr; }
+  .ft-bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: clamp(2.1rem, 9vw, 2.8rem);
+  }
+
+  .h1s {
+    font-size: clamp(1.8rem, 7.5vw, 2.4rem);
+  }
+
+  .row {
+    flex-wrap: wrap;
+  }
+
+  .ft-row,
+  .cbox {
+    word-break: break-word;
+  }
 }

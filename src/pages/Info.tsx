@@ -154,13 +154,6 @@ export const Manufacturing = () => {
         </div>
       </section>
 
-      <div className="mfg-tick" aria-hidden="true">
-        <div>
-          <span>RAW MATERIALS</span><span>DISPERSION &amp; MIXING</span><span>COLOUR MATCHING</span><span>QUALITY CHECKS</span>
-          <span>RAW MATERIALS</span><span>DISPERSION &amp; MIXING</span><span>COLOUR MATCHING</span><span>QUALITY CHECKS</span>
-        </div>
-      </div>
-
       <section className="wrap sec">
         <span className="tag">From raw material to finished can</span>
         <h2>Watch a batch come to life.</h2>

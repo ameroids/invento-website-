@@ -116,7 +116,6 @@ export default function Layout({ children }: { children: ReactNode }) {
               <span>INVENTO</span>
             </div>
             <h4>{SITE.tagline}</h4>
-            <p>Manufactured by {SITE.maker}.</p>
           </div>
 
           <div className="ft-col">
@@ -147,7 +146,18 @@ export default function Layout({ children }: { children: ReactNode }) {
 
         <div className="ft-bottom">
           <span>© {new Date().getFullYear()} <b>INVENTO Coats</b>. All rights reserved.</span>
-          <span>Manufactured by <b>{SITE.maker}</b>, Amravati</span>
+          <span>
+            Crafted by{' '}
+            <a
+              href={`https://wa.me/917223861653?text=${encodeURIComponent(
+                'Hello Ameroids Tech Studio, I was redirected from the Invento Paint website. Can we talk?'
+              )}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <b>Ameroids Tech Studio</b>
+            </a>
+          </span>
         </div>
       </footer>
     </>
