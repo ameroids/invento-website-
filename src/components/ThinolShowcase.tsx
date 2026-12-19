@@ -129,8 +129,9 @@ export default function ThinolShowcase() {
         @keyframes th-spin { to { transform: rotate(360deg); } }
         @keyframes th-draw { to { stroke-dashoffset: 0; } }
         .th-ld { fill: none; stroke: #fdd835; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: th-draw 1s ease forwards; animation-delay: calc(1s + var(--i)*.2s); transition: stroke-width .2s; }
-        .th-co { opacity: 0; animation: th-fi .6s ease forwards; animation-delay: calc(1.4s + var(--i)*.2s); cursor: default; }
+        .th-co { opacity: 0; animation: th-fi .6s ease forwards, th-float 3.6s ease-in-out infinite; animation-delay: calc(1.4s + var(--i)*.2s), calc(2s + var(--i)*.45s); cursor: default; }
         @keyframes th-fi { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        @keyframes th-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
         .th-co rect { fill: #fff; transition: fill .2s; }
         .th-co text { font: 700 17px 'DM Sans', sans-serif; fill: #0b1240; }
         .th-co:hover rect { fill: #fdd835; }
@@ -142,41 +143,91 @@ export default function ThinolShowcase() {
         @keyframes th-tw { 0%,100% { opacity: .1; } 50% { opacity: .9; } }
         .th-bub { animation: th-bub 4s ease-in infinite; animation-delay: calc(var(--d)*1s); opacity: 0; }
         @keyframes th-bub { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .8; } 100% { transform: translateY(-95px); opacity: 0; } }
-        .th-strip { border-top: 1px solid rgba(255,255,255,.14); padding: 16px 0; overflow: hidden; white-space: nowrap; background: rgba(5,10,34,.5); }
+        .th-strip { border-top: 1px solid rgba(255,255,255,.12); padding: 14px 0; overflow: hidden; white-space: nowrap; background: #030718; }
         .th-strip div { display: inline-block; animation: th-slide 40s linear infinite; }
-        .th-strip span { font: 700 clamp(26px, 3.8vw, 50px) 'Cormorant Garamond', Georgia, serif; margin-right: 34px; color: transparent; -webkit-text-stroke: 1.2px rgba(255,255,255,.45); }
-        .th-strip span.f { -webkit-text-stroke: 0; background: linear-gradient(90deg, #fdd835, #ff8f1a); -webkit-background-clip: text; background-clip: text; }
-        .th-strip i { font-style: normal; color: #fdd835; margin-right: 34px; font-size: .6em; vertical-align: middle; }
+        .th-strip span { font: 600 13px/1 'DM Sans', sans-serif; letter-spacing: .18em; text-transform: uppercase; margin-right: 28px; color: rgba(255,255,255,.55); }
+        .th-strip span.f { color: #fdd835; }
+        .th-strip i { font-style: normal; color: rgba(255,255,255,.22); margin-right: 28px; font-weight: 400; }
         @keyframes th-slide { to { transform: translateX(-50%); } }
         @media (max-width: 900px) { .th-hero { grid-template-columns: 1fr; padding-top: 48px; } .th-stage { order: 2; } }
         @media (prefers-reduced-motion: reduce) { .th-ring, .th-ld, .th-co { animation: none; stroke-dashoffset: 0; opacity: 1; } .th-spin, .th-strip div, .th-tw, .th-bub, .th-ping { animation: none; } }
       `}</style>
       <div className="th-hero">
         <div>
-          <div className="th-eyebrow">Hero product · THIN-OL</div>
+          <div className="th-eyebrow">Hero product · THIN-OL® &amp; THINOL GREEN™</div>
           <h2>
             Beyond colour.
             <span>Built for performance.</span>
           </h2>
           <p className="th-lead">
-            Engineered by {SITE.maker} for superior spreadability, gloss retention, and safer handling.
+            Engineered by {SITE.maker} for superior spreadability, gloss retention, and safer handling. Featuring{' '}
+            <strong style={{ color: '#4ade80' }}>THINOL GREEN™ (900 ml)</strong>,{' '}
+            <strong style={{ color: '#fdd835' }}>THIN-OL® ICM+</strong>,{' '}
+            <strong style={{ color: '#fff' }}>MTO</strong>, and our complete industrial thinner range.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 18 }}>
-            {['900 ml · 1L · 5L · 20L', 'Low VOC', 'Enamel & Wood Safe'].map((s) => (
+            {['THINOL GREEN 900 ml', '100 ml – 20L Packs', 'MTO & NC Thinners', 'No Flash Point · Low VOC'].map((s) => (
               <span
                 key={s}
                 style={{
                   padding: '6px 13px',
                   borderRadius: 999,
-                  background: 'rgba(255,255,255,0.08)',
-                  border: '1px solid rgba(255,255,255,0.16)',
+                  background: s.includes('GREEN') ? 'rgba(74, 222, 128, 0.14)' : 'rgba(255,255,255,0.08)',
+                  border: s.includes('GREEN') ? '1px solid rgba(74, 222, 128, 0.45)' : '1px solid rgba(255,255,255,0.16)',
                   fontSize: '0.8rem',
-                  color: '#e2e8f0',
+                  color: s.includes('GREEN') ? '#86efac' : '#e2e8f0',
                 }}
               >
                 {s}
               </span>
             ))}
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 18 }}>
+            <Link
+              to="/products/thinol-green"
+              style={{
+                padding: '7px 14px',
+                borderRadius: 999,
+                background: 'rgba(74, 222, 128, 0.18)',
+                border: '1px solid rgba(74, 222, 128, 0.5)',
+                color: '#86efac',
+                fontSize: '0.82rem',
+                fontWeight: 600,
+                textDecoration: 'none',
+              }}
+            >
+              THINOL GREEN (900 ml) →
+            </Link>
+            <Link
+              to="/products/mto-thinner"
+              style={{
+                padding: '7px 14px',
+                borderRadius: 999,
+                background: 'rgba(255,255,255,0.08)',
+                border: '1px solid rgba(255,255,255,0.2)',
+                color: '#f4f5fb',
+                fontSize: '0.82rem',
+                fontWeight: 600,
+                textDecoration: 'none',
+              }}
+            >
+              MTO Thinner →
+            </Link>
+            <Link
+              to="/products?cat=thinners"
+              style={{
+                padding: '7px 14px',
+                borderRadius: 999,
+                background: 'rgba(255,255,255,0.08)',
+                border: '1px solid rgba(255,255,255,0.2)',
+                color: '#f4f5fb',
+                fontSize: '0.82rem',
+                fontWeight: 600,
+                textDecoration: 'none',
+              }}
+            >
+              Full Thinner Range →
+            </Link>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 22, alignItems: 'center' }}>
             <Link className="th-cta" style={{ marginTop: 0 }} to="/products?cat=thinners">
@@ -341,7 +392,7 @@ export default function ThinolShowcase() {
             MARQUEE_WORDS.map((t, i) => (
               <span key={`${k}-${i}`} className={i % 2 ? 'f' : undefined}>
                 {t}
-                <i>✦</i>
+                <i>/</i>
               </span>
             ))
           )}

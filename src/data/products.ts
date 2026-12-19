@@ -1,33 +1,862 @@
-// CENTRAL PRODUCT FILE. Add or edit products here. Optional fields can be left out.
-// verified:true = named INVENTO product; false = product line pending client confirmation.
+// CENTRAL PRODUCT FILE. All INVENTO Coats & Apple Infinity catalog products.
 export interface Product {
-  id: string; name: string; slug: string; category: string; type?: string; productCode?: string
-  description: string; image?: string; gallery?: string[]; variants?: string[]; packSizes?: string[]
-  price?: number; availability?: 'in-stock' | 'on-request'; featured?: boolean; verified: boolean
+  id: string
+  name: string
+  slug: string
+  category: string
+  type?: string
+  productCode?: string
+  description: string
+  image?: string
+  gallery?: string[]
+  variants?: string[]
+  packSizes?: string[]
+  price?: number
+  availability?: 'in-stock' | 'on-request'
+  featured?: boolean
+  verified: boolean
+  applications?: string[]
+  usage?: string
+  compatibleSurfaces?: string[]
+  safetyInfo?: string
+  tdsAvailable?: boolean
+  sdsAvailable?: boolean
   specifications?: Record<string, string>
 }
-export interface CartItem { key: string; productId: string; variant?: string; packSize?: string; quantity: number }
-export interface Customer { name?: string; company?: string; contact?: string; city?: string; state?: string; location?: string; message?: string }
-const p = (id: string, name: string, category: string, type: string, description: string, verified: boolean, featured = false): Product =>
-  ({ id, name, slug: id, category, type, description, verified, featured })
+
+export interface CartItem {
+  key: string
+  productId: string
+  variant?: string
+  packSize?: string
+  quantity: number
+}
+
+export interface Customer {
+  name?: string
+  company?: string
+  contact?: string
+  city?: string
+  state?: string
+  location?: string
+  message?: string
+}
+
 export const products: Product[] = [
-  p('iPaint-acrylic-emulsion', 'INVENTO iPaint Acrylic Emulsion Paint', 'paints', 'Wall paint', 'Acrylic emulsion paint for walls.', true, true),
-  p('coolplus-functional-wall-paint', 'INVENTO CoolPlus Functional Wall Paint', 'paints', 'Functional wall paint', 'Functional wall paint from the INVENTO range.', true, true),
-  p('dp007-functional-wall-paint', 'INVENTO DP007 Functional Wall Paint', 'paints', 'Functional wall paint', 'Functional wall paint from the INVENTO range.', true, true),
-  p('001-acrylic-primer', 'INVENTO 001 Acrylic Primer', 'primers', 'Acrylic primer', 'Acrylic primer to prepare surfaces before painting.', true, true),
-  p('primer01-acrylic-primer', 'INVENTO Primer01 Acrylic Primer', 'primers', 'Acrylic primer', 'Acrylic primer to prepare surfaces before painting.', true),
-  p('acrylic-paints', 'Acrylic Paints', 'paints', 'Product line', 'Acrylic paints product line.', false),
-  p('aerosol-paints', 'Aerosol Paints', 'paints', 'Product line', 'Aerosol paints product line.', false),
-  p('red-oxide', 'Red Oxide', 'paints', 'Product line', 'Red oxide paint product line.', false),
-  p('primers', 'Primers', 'primers', 'Product line', 'Primer product line.', false),
-  p('thinners', 'Thinners', 'thinners', 'Product line', 'Thinner product line.', false),
-  p('oil-thinner', 'Oil Thinner', 'thinners', 'Product line', 'Oil thinner product line.', false),
-  p('thinol-turpentine-oil', 'THIN-OL / THINOL Turpentine Oil', 'thinners', 'Product line', 'Turpentine oil product line.', false),
-  p('a1-nitro-cellulose-thinner', 'A-1 Nitro Cellulose Thinner', 'thinners', 'Product line', 'Nitro cellulose thinner product line.', false),
-  p('distilled-water', 'Distilled Water', 'thinners', 'Product line', 'Distilled water product line.', false),
-  p('mto-furniture-polish', 'MTO Furniture Polish', 'wood', 'Product line', 'Furniture polish product line.', false),
-  p('furniture-polish', 'Furniture Polish', 'wood', 'Product line', 'Furniture polish product line.', false),
-  p('varnish', 'Varnish', 'wood', 'Product line', 'Varnish product line.', false),
+  // ==================== THINNERS & SOLVENTS ====================
+  {
+    id: 'thin-ol-icm-plus',
+    name: 'THIN-OL® ICM+ Volume Additor',
+    slug: 'thin-ol-icm-plus',
+    category: 'thinners',
+    type: 'Paint Thinner & Volume Additor',
+    productCode: 'THIN-OL-ICM+',
+    description:
+      "India's next-generation paint thinning technology. Pro-Line Series with Gloss Enhancer™ for superior paint flow, richer gloss finish, fast drying support, and low-odour white aromatic formula.",
+    image: '/images/thinol-bottle.png',
+    packSizes: ['100 ml', '200 ml', '500 ml', '1 Litre', '5 Litre', '10 Litre', '20 Litre'],
+    featured: true,
+    verified: true,
+    applications: [
+      'Dilution of synthetic enamels, primers, and oil-based coatings',
+      'Improving brush & roller movement and surface leveling',
+      'Enhancing final gloss and uniform finish',
+    ],
+    usage: 'Mix 10%–20% by volume with compatible paint systems and stir thoroughly before brush, roller, or spray application.',
+    compatibleSurfaces: ['Metal', 'Wood', 'Plastered Walls (with oil-based coatings)', 'Industrial Components'],
+    safetyInfo: 'Low-odour, lower VOC, non-hazardous formulation with no flash point. Use in well-ventilated areas and keep away from children.',
+    tdsAvailable: true,
+    sdsAvailable: true,
+    specifications: {
+      Technology: 'ICM+ with Gloss Enhancer™',
+      Series: 'Pro-Line Series',
+      Odour: 'Low Odour (White Aromatic Flavour)',
+      'Flash Point': 'No Flash Point',
+      Compatibility: 'Works with most oil & enamel paint systems',
+    },
+  },
+  {
+    id: 'thinol-green',
+    name: 'THINOL GREEN™',
+    slug: 'thinol-green',
+    category: 'thinners',
+    type: 'Eco-Smart Paint Thinner',
+    productCode: 'THINOL-GREEN-900',
+    description:
+      'The revolutionary 100% Indian-developed paint thinning technology. Engineered for cleaner process, smarter performance, and higher efficiency with low odour and fast, streak-free drying.',
+    image: '/images/thinol-bottle.png',
+    packSizes: ['900 ml', '1 Litre', '5 Litre', '20 Litre'],
+    featured: true,
+    verified: true,
+    applications: [
+      'Eco-smart dilution for decorative enamels and primers',
+      'Interior & exterior professional painting where low odour is preferred',
+      'Fast-drying viscosity control',
+    ],
+    usage: 'Add gradually to paint while stirring until desired application viscosity is achieved.',
+    compatibleSurfaces: ['Wood', 'Metal', 'Primed Masonry'],
+    safetyInfo: 'Low VOC, cleaner process formulation. Store in a cool, dry place away from direct sunlight.',
+    tdsAvailable: true,
+    sdsAvailable: true,
+    specifications: {
+      'Hero Pack': '900 ml',
+      Origin: '100% Developed in India',
+      Performance: 'Cleaner Process & Smarter Efficiency',
+      Odour: 'Low Odour',
+    },
+  },
+  {
+    id: 'mto-thinner',
+    name: 'MTO Thinner (Mineral Turpentine Oil)',
+    slug: 'mto-thinner',
+    category: 'thinners',
+    type: 'Mineral Turpentine Oil',
+    productCode: 'MTO-IND',
+    description:
+      'Industrial-grade Mineral Turpentine Oil formulated for heavy-duty enamel dilution, brush and tool cleaning, and surface degreasing.',
+    image: '/images/thinners.jpg',
+    packSizes: ['1 Litre', '5 Litre', '20 Litre'],
+    featured: true,
+    verified: true,
+    applications: [
+      'Heavy-duty dilution of synthetic enamels and oil primers',
+      'Cleaning paint brushes, rollers, and spray equipment',
+      'Surface degreasing prior to painting',
+    ],
+    usage: 'Use as recommended by the paint manufacturer for thinning or directly for cleaning tools.',
+    compatibleSurfaces: ['Metal', 'Wood', 'Tools & Machinery'],
+    safetyInfo: 'Flammable liquid. Keep away from heat, sparks, and open flames. Use with adequate ventilation.',
+    tdsAvailable: true,
+    sdsAvailable: true,
+    specifications: {
+      Grade: 'Industrial & Decorative Grade',
+      Solvency: 'High Solvency',
+      Compatibility: 'Enamel & Oil-Based Coatings',
+    },
+  },
+  {
+    id: 'maroti-a1-2000',
+    name: 'MAROTI A1-2000 High Gloss Melamine Thinner',
+    slug: 'maroti-a1-2000',
+    category: 'thinners',
+    type: 'Melamine Thinner',
+    productCode: 'A1-2000',
+    description:
+      'The Original High Gloss Melamine Thinner. Excellent cleaner and thinner for all industrial, automotive, and decorative paints with low residue and fast drying.',
+    image: '/images/thinners.jpg',
+    packSizes: ['500 ml', '1 Litre', '5 Litre', '20 Litre'],
+    featured: true,
+    verified: true,
+    applications: [
+      'Thinning melamine wood coatings and high-gloss industrial finishes',
+      'Automotive and decorative paint dilution',
+      'Precision cleaning of spray guns and industrial parts',
+    ],
+    usage: 'Mix with melamine or industrial coatings as per recommended ratio for smooth spray or brush application.',
+    compatibleSurfaces: ['Wood (Melamine)', 'Automotive Metal', 'Industrial Machinery'],
+    safetyInfo: 'Flammable. Avoid inhalation of vapours and contact with eyes. Store tightly sealed.',
+    tdsAvailable: true,
+    sdsAvailable: true,
+    specifications: {
+      Type: 'High Gloss Melamine Thinner',
+      Solvency: 'Excellent Solvency',
+      Residue: 'Low Residue',
+      Drying: 'Fast Drying',
+    },
+  },
+  {
+    id: 'maroti-sk-800',
+    name: 'MAROTI SK-800 Multipurpose Thinner',
+    slug: 'maroti-sk-800',
+    category: 'thinners',
+    type: 'Multipurpose Thinner',
+    productCode: 'SK-800',
+    description:
+      'Most affordable multipurpose thinner offering fast drying, good solvency, smooth application, and reliable performance for industrial and decorative paints.',
+    image: '/images/thinners.jpg',
+    packSizes: ['1 Litre', '5 Litre', '20 Litre'],
+    verified: true,
+    applications: [
+      'General-purpose thinning of decorative and industrial paints',
+      'Economical cleaning of painting tools and surfaces',
+    ],
+    usage: 'Stir into paint in small increments until optimal flow is reached.',
+    compatibleSurfaces: ['Metal', 'Wood', 'General Industrial Surfaces'],
+    safetyInfo: 'Flammable. Keep container tightly closed in a ventilated area.',
+    tdsAvailable: true,
+    sdsAvailable: true,
+    specifications: {
+      Type: 'Multipurpose Thinner',
+      Positioning: 'Economical & Reliable',
+      Drying: 'Fast Drying',
+    },
+  },
+  {
+    id: 'shine-ol-nc-thinner',
+    name: 'SHINE-OL NC Thinner',
+    slug: 'shine-ol-nc-thinner',
+    category: 'thinners',
+    type: 'NC Thinner',
+    productCode: 'SHINE-OL-NC',
+    description:
+      'Superior Finish. Superior Flow. High-solvency Nitrocellulose (NC) thinner engineered for fast drying, smoother flow, and consistent surface finish.',
+    image: '/images/thinners.jpg',
+    packSizes: ['200 ml', '450 ml', '900 ml', '4.5 Litre', '18 Litre'],
+    verified: true,
+    applications: [
+      'Dilution of NC lacquers, sanding sealers, and automotive refinishes',
+      'Spray application requiring rapid flash-off and blush resistance',
+    ],
+    usage: 'Blend with NC-based coatings at 1:1 or as specified for spray application.',
+    compatibleSurfaces: ['Wood', 'Metal', 'Automotive Panels'],
+    safetyInfo: 'Highly flammable. Use protective gloves and eyewear; keep away from ignition sources.',
+    tdsAvailable: true,
+    sdsAvailable: true,
+    specifications: {
+      Type: 'Nitrocellulose (NC) Thinner',
+      Flow: 'Smoother Flow & Better Surface Finish',
+      Drying: 'Fast Drying',
+    },
+  },
+
+  // ==================== PAINTS & EMULSIONS ====================
+  {
+    id: 'tara-shine-luxury-emulsion',
+    name: 'TARA SHINE Hi-Gloss Luxury Emulsion',
+    slug: 'tara-shine-luxury-emulsion',
+    category: 'paints',
+    type: 'Luxury Emulsion',
+    productCode: 'TARA-SHINE',
+    description:
+      'Mother Touch Hi-Gloss Luxury Emulsion designed for homes that deserve luxury. Delivers a rich smooth hi-gloss finish, superior gloss retention, excellent washability, and low-odour eco-friendly protection.',
+    image: '/images/paints.jpg',
+    variants: ['Signal Red', 'Terracotta', 'Sunrise Yellow', 'Rich Black', 'Sunrise'],
+    packSizes: ['1 Litre', '4 Litre', '10 Litre', '20 Litre'],
+    featured: true,
+    verified: true,
+    applications: [
+      'Luxury interior and exterior feature walls',
+      'High-traffic residential & commercial spaces needing washable gloss',
+    ],
+    usage: 'Apply 2 coats over primed surface with a 4–6 hour interval between coats. Dilute with clean water as needed.',
+    compatibleSurfaces: ['Cement Plaster', 'Concrete', 'Gypsum POP', 'Brick Work'],
+    safetyInfo: 'Water-based, low odour, eco-friendly. Wash tools with water immediately after use.',
+    tdsAvailable: true,
+    sdsAvailable: true,
+    specifications: {
+      Finish: 'Hi-Gloss Luxury Finish',
+      Technology: 'Premium Acrylic Technology',
+      Washability: 'Excellent Washability',
+      Odour: 'Low Odour & Eco Friendly',
+    },
+  },
+  {
+    id: 'apple-exterior-emulsion',
+    name: 'APPLE Exterior Emulsion',
+    slug: 'apple-exterior-emulsion',
+    category: 'paints',
+    type: 'Exterior Emulsion',
+    productCode: 'APPLE-EXT',
+    description:
+      'Premium acrylic exterior emulsion offering excellent coverage, water-based ease of application, long-lasting colours, and best value for money.',
+    image: '/images/paints.jpg',
+    packSizes: ['1 Litre', '4 Litre', '10 Litre', '20 Litre'],
+    verified: true,
+    applications: [
+      'Exterior residential & commercial building facades',
+      'Weather-exposed masonry and compound walls',
+    ],
+    usage: 'Clean surface, apply 1 coat of Apple Acrylic Cement Primer, followed by 2 coats of Apple Exterior Emulsion.',
+    compatibleSurfaces: ['Exterior Cement Plaster', 'Concrete', 'Asbestos', 'Brick Work'],
+    safetyInfo: 'Water-based, non-flammable. Keep out of reach of children.',
+    tdsAvailable: true,
+    sdsAvailable: true,
+    specifications: {
+      Base: 'Water Based Acrylic',
+      Finish: 'Smooth Exterior Finish',
+      Coverage: 'Excellent Coverage',
+    },
+  },
+  {
+    id: 'apple-infinity-enamel',
+    name: 'APPLE INFINITY Enamel (Oil Paint)',
+    slug: 'apple-infinity-enamel',
+    category: 'paints',
+    type: 'Synthetic Enamel',
+    productCode: 'APPLE-ENAMEL',
+    description:
+      'Premium quality oil-based synthetic enamels for metal, wood, and other surfaces. Delivers quick dry, better coverage, rich gloss & finish, and strong protection against rust, weather, and wear.',
+    image: '/images/paints.jpg',
+    variants: [
+      'White',
+      'Ivory',
+      'Cream',
+      'Golden Yellow',
+      'Deep Orange',
+      'Red',
+      'Maroon',
+      'Sky Blue',
+      'Phiroza Blue',
+      'Oxford Blue',
+      'Royal Blue',
+      'Light Green',
+      'Bus Green',
+      'Smoke Grey',
+      'Brown',
+    ],
+    packSizes: ['200 ml', '500 ml', '1 Litre', '4 Litre', '20 Litre'],
+    featured: true,
+    verified: true,
+    applications: [
+      'Doors, windows, grills, gates, and railings',
+      'Industrial machinery, metal fabrication, and wooden furniture',
+    ],
+    usage: 'Thin with THIN-OL® ICM+ or MTO Thinner. Apply 2 coats over appropriate primer.',
+    compatibleSurfaces: ['Metal', 'Wood', 'Primed Masonry'],
+    safetyInfo: 'Combustible. Use in well-ventilated areas away from open flames.',
+    tdsAvailable: true,
+    sdsAvailable: true,
+    specifications: {
+      Type: 'Oil-Based Synthetic Enamel',
+      Finish: 'High Gloss',
+      Drying: 'Quick Dry Formula',
+      Protection: 'Resists Rust, Weather & Wear',
+    },
+  },
+  {
+    id: 'apple-infinity-enamel-gold',
+    name: 'APPLE INFINITY Enamel Gold',
+    slug: 'apple-infinity-enamel-gold',
+    category: 'paints',
+    type: 'Metallic Synthetic Enamel',
+    productCode: 'ENAMEL-GOLD',
+    description:
+      'Premium quality synthetic enamel delivering a brilliant gold finish with high metallic shine, excellent adhesion, smooth flow & leveling, and long-lasting durability.',
+    image: '/images/paints.jpg',
+    packSizes: ['100 ml (Gold Paste)', '200 ml', '500 ml', '1 Litre (Varnish)'],
+    verified: true,
+    applications: [
+      'Decorative metallic highlights, temple domes, gates, and railings',
+      'Interior & exterior premium decorative finishes',
+    ],
+    usage: 'Mix Gold Paste with Enamel Gold Varnish just before application for maximum metallic brilliance.',
+    compatibleSurfaces: ['Metal', 'Wood', 'Plaster', 'Decorative Surfaces'],
+    safetyInfo: 'Flammable. Avoid contact with skin and eyes.',
+    tdsAvailable: true,
+    sdsAvailable: true,
+    specifications: {
+      System: 'Gold Paste + Enamel Gold Varnish',
+      Use: 'Exterior & Interior',
+      Finish: 'High Metallic Gold Shine',
+    },
+  },
+  {
+    id: 'apple-24-carat-gold-paint',
+    name: 'APPLE 24 Carat Gold Paint',
+    slug: 'apple-24-carat-gold-paint',
+    category: 'paints',
+    type: 'Decorative Gold Paint',
+    productCode: '24K-GOLD',
+    description:
+      'Premium decorative finish with rich metallic gold appearance, no blackening guarantee, and 7 years exterior warranty.',
+    image: '/images/paints.jpg',
+    packSizes: ['25 ml', '50 ml', '100 ml', '200 ml', '500 ml', '1 Litre'],
+    verified: true,
+    applications: [
+      'Architectural accents, statues, frames, and signage',
+      'Exterior & interior decorative detailing',
+    ],
+    usage: 'Stir well before use. Apply 2 thin coats with a soft brush for uniform metallic lustre.',
+    compatibleSurfaces: ['Metal', 'Wood', 'POP', 'Concrete'],
+    safetyInfo: 'Keep container tightly closed. Use in ventilated areas.',
+    tdsAvailable: true,
+    sdsAvailable: true,
+    specifications: {
+      Warranty: '7 Years Exterior Warranty',
+      Guarantee: 'No Blackening Guarantee',
+      Finish: 'Rich Metallic Gold',
+    },
+  },
+  {
+    id: 'apple-silvero-aluminium',
+    name: 'APPLE SILVERO™ Premium Aluminium Paint',
+    slug: 'apple-silvero-aluminium',
+    category: 'paints',
+    type: 'Aluminium Paint',
+    productCode: 'SILVERO-2K',
+    description:
+      '2-Pack System (Silver Paste + Special Varnish) with high aluminium content. Provides a brilliant metallic finish, heat & weather resistance, and long-lasting shine.',
+    image: '/images/paints.jpg',
+    packSizes: ['50 ml', '100 ml', '200 ml', '500 ml', '1 Litre', '4 Litre', '20 Litre'],
+    verified: true,
+    applications: [
+      'Industrial pipelines, storage tanks, roofs, and chimneys',
+      'Structural steel, gates, and heat-exposed metal surfaces',
+    ],
+    usage: 'Mix Silver Paste into Special Varnish thoroughly prior to brush or spray application.',
+    compatibleSurfaces: ['Mild Steel', 'Galvanized Iron', 'Wood', 'Heat-Exposed Metal'],
+    safetyInfo: 'Flammable. Keep away from sparks and open flames.',
+    tdsAvailable: true,
+    sdsAvailable: true,
+    specifications: {
+      System: '2-Pack (Silver Paste + Special Varnish)',
+      Resistance: 'Heat & Weather Resistant',
+      Finish: 'Brilliant Metallic Silver',
+    },
+  },
+  {
+    id: 'apple-infinity-hammertone',
+    name: 'APPLE INFINITY™ Hammertone Finish',
+    slug: 'apple-infinity-hammertone',
+    category: 'paints',
+    type: 'Industrial Hammer Finish',
+    productCode: 'HAMMERTONE',
+    description:
+      'Premium decorative hammer finish featuring a quick-dry formula, distinct hammered texture, and excellent scratch resistance.',
+    image: '/images/paints.jpg',
+    variants: ['Hammer Blue', 'Hammer Green', 'Hammer Ash Silver', 'Hammer Crimson Pink'],
+    packSizes: ['1 Litre', '4 Litre', '20 Litre'],
+    verified: true,
+    applications: [
+      'Electrical panels, safes, machinery, and metal cabinets',
+      'Industrial equipment requiring textured scratch-resistant finish',
+    ],
+    usage: 'Spray apply at recommended viscosity for uniform hammertone pattern.',
+    compatibleSurfaces: ['Metal', 'Machinery', 'Fabricated Steel'],
+    safetyInfo: 'Flammable. Use respiratory protection during spray application.',
+    tdsAvailable: true,
+    sdsAvailable: true,
+    specifications: {
+      Finish: 'Distinct Hammered Texture',
+      Drying: 'Quick Dry Formula',
+      Durability: 'Excellent Scratch Resistance',
+    },
+  },
+  {
+    id: 'apple-ignite-distemper',
+    name: 'APPLE IGNITE Acrylic Distemper',
+    slug: 'apple-ignite-distemper',
+    category: 'paints',
+    type: 'Acrylic Distemper',
+    productCode: 'IGNITE-DIST',
+    description:
+      'Economical acrylic distemper offering smooth finish, high coverage, and bright long-lasting shades for interior walls.',
+    image: '/images/paints.jpg',
+    variants: ['Moti', 'Toran', 'Mayuri', 'Jaipuri', 'Badami', 'Asmani', 'Ivory', 'Pista', 'Vasant Red', 'Aquamarine'],
+    packSizes: ['1 kg', '2 kg', '5 kg', '10 kg', '20 kg'],
+    verified: true,
+    applications: [
+      'Interior residential walls and ceilings',
+      'Budget housing and commercial interiors',
+    ],
+    usage: 'Dilute with clean water (approx. 500–600 ml per kg) and apply 2 coats over primed/puttied walls.',
+    compatibleSurfaces: ['Interior Cement Plaster', 'POP', 'Putty-Finished Walls'],
+    safetyInfo: 'Water-based, non-toxic. Wash hands and tools with water.',
+    tdsAvailable: true,
+    sdsAvailable: true,
+    specifications: {
+      Type: 'Acrylic Distemper',
+      Shades: '9+ Bright Ready Shades',
+      Use: 'Interior Walls',
+    },
+  },
+
+  // ==================== PRIMERS ====================
+  {
+    id: 'apple-acrylic-cement-primer',
+    name: 'APPLE Acrylic Cement Primer (Water Based)',
+    slug: 'apple-acrylic-cement-primer',
+    category: 'primers',
+    type: 'Water-Based Wall Primer',
+    productCode: 'APPLE-ACP',
+    description:
+      'Exterior & Interior water-based acrylic wall primer. Provides superior adhesion, excellent coverage, smooth surface finish, and long-lasting protection.',
+    image: '/images/primers.jpg',
+    packSizes: ['1 Litre', '4 Litre', '10 Litre', '20 Litre'],
+    featured: true,
+    verified: true,
+    applications: [
+      'Base coat for exterior and interior emulsions',
+      'Sealing porous masonry and improving topcoat adhesion',
+    ],
+    usage: 'Dilute with clean water as per surface porosity. Apply 1 coat by brush or roller.',
+    compatibleSurfaces: ['Cement Plaster', 'Concrete', 'Asbestos', 'Brick Work', 'Gypsum POP', 'Previously Painted Surfaces'],
+    safetyInfo: 'Water-based, low VOC. Store in a cool, dry place.',
+    tdsAvailable: true,
+    sdsAvailable: true,
+    specifications: {
+      Base: 'Water Based',
+      Use: 'Exterior & Interior',
+      Adhesion: 'Superior Adhesion & Coverage',
+    },
+  },
+  {
+    id: 'apple-2020-primer',
+    name: 'APPLE 2020 Economy Primer',
+    slug: 'apple-2020-primer',
+    category: 'primers',
+    type: 'Economy Wall Primer',
+    productCode: 'APPLE-2020',
+    description:
+      'Economy exterior/interior primer ideal for bulk projects & budget housing. Direct tintable—use strainers for shades.',
+    image: '/images/primers.jpg',
+    packSizes: ['1 Litre', '4 Litre', '10 Litre', '20 Litre'],
+    verified: true,
+    applications: ['Bulk housing projects', 'Budget interior and exterior wall priming'],
+    usage: 'Dilute with water and apply 1 uniform coat before topcoat.',
+    compatibleSurfaces: ['Cement Plaster', 'Concrete', 'Brick Work'],
+    safetyInfo: 'Water-based. Keep out of reach of children.',
+    tdsAvailable: true,
+    sdsAvailable: false,
+    specifications: {
+      Range: 'Economy Primer Range',
+      Tinting: 'Direct Tintable with Strainers',
+    },
+  },
+  {
+    id: 'apple-ignite-wall-primer',
+    name: 'APPLE IGNITE Wall Primer',
+    slug: 'apple-ignite-wall-primer',
+    category: 'primers',
+    type: 'Economy Wall Primer',
+    productCode: 'IGNITE-WP',
+    description: 'Economy wall primer ("The Shiny Coat") ideal for bulk projects & budget housing. White coat.',
+    image: '/images/primers.jpg',
+    packSizes: ['1 Litre', '4 Litre', '10 Litre', '20 Litre'],
+    verified: true,
+    applications: ['Bulk residential and commercial priming', 'Interior & exterior masonry'],
+    usage: 'Dilute with water and apply evenly over clean, dry plaster.',
+    compatibleSurfaces: ['Cement Plaster', 'Concrete', 'POP'],
+    safetyInfo: 'Water-based. Avoid eye contact.',
+    tdsAvailable: true,
+    sdsAvailable: false,
+    specifications: {
+      Finish: 'White Coat',
+      Range: 'Economy Primer Range',
+    },
+  },
+  {
+    id: 'apple-delight-wall-primer',
+    name: 'APPLE DELIGHT Wall Primer',
+    slug: 'apple-delight-wall-primer',
+    category: 'primers',
+    type: 'Economy Wall Primer',
+    productCode: 'DELIGHT-WP',
+    description: 'Economy white coat wall primer ideal for bulk projects and budget housing.',
+    image: '/images/primers.jpg',
+    packSizes: ['1 Litre', '4 Litre', '10 Litre', '20 Litre'],
+    verified: true,
+    applications: ['Bulk housing projects', 'Economical wall preparation'],
+    usage: 'Dilute with clean water and apply 1 coat.',
+    compatibleSurfaces: ['Cement Plaster', 'Concrete'],
+    safetyInfo: 'Water-based. Store away from frost.',
+    tdsAvailable: true,
+    sdsAvailable: false,
+    specifications: {
+      Finish: 'White Coat',
+      Range: 'Economy Primer Range',
+    },
+  },
+  {
+    id: 'apple-infinity-universal-primer',
+    name: 'APPLE INFINITY Universal White Primer / Surfacer',
+    slug: 'apple-infinity-universal-primer',
+    category: 'primers',
+    type: 'Oil Primer',
+    productCode: 'UNI-PRIMER',
+    description:
+      'A high-build oil-based primer / surfacer that provides a perfect base with superior adhesion, high filling power, easy sanding, and smooth finish.',
+    image: '/images/primers.jpg',
+    packSizes: ['200 ml', '500 ml', '1 Litre', '4 Litre', '20 Litre'],
+    verified: true,
+    applications: ['Priming wood and metal before enamel topcoats', 'Filling minor surface imperfections'],
+    usage: 'Thin with THIN-OL® ICM+ or MTO Thinner and apply 1–2 coats. Sand lightly before topcoat.',
+    compatibleSurfaces: ['Wood', 'Metal', 'Primed Surfaces'],
+    safetyInfo: 'Flammable. Use in well-ventilated areas.',
+    tdsAvailable: true,
+    sdsAvailable: true,
+    specifications: {
+      Base: 'Oil-Based High Build',
+      Sanding: 'Easy Sanding',
+      Adhesion: 'Excellent Adhesion & Filling Power',
+    },
+  },
+  {
+    id: 'apple-infinity-red-oxide',
+    name: 'APPLE INFINITY Red Oxide Primer',
+    slug: 'apple-infinity-red-oxide',
+    category: 'primers',
+    type: 'Oil Primer',
+    productCode: 'RED-OXIDE',
+    description:
+      'A rust-inhibitive oil primer that protects metal surfaces from corrosion and enhances the life of topcoat systems. Quick drying and ideal for structural steel & metal.',
+    image: '/images/primers.jpg',
+    packSizes: ['200 ml', '500 ml', '1 Litre', '4 Litre', '20 Litre'],
+    verified: true,
+    applications: ['Structural steel, gates, grills, and industrial fabrication', 'Anti-corrosive metal priming'],
+    usage: 'Remove loose rust/mill scale, then apply 1–2 coats thinned with MTO or THIN-OL®.',
+    compatibleSurfaces: ['Mild Steel', 'Structural Steel', 'Iron & Metal'],
+    safetyInfo: 'Flammable. Keep away from heat and open flames.',
+    tdsAvailable: true,
+    sdsAvailable: true,
+    specifications: {
+      Protection: 'Superior Corrosion Protection',
+      Drying: 'Quick Drying',
+      IdealFor: 'Structural Steel & Metal',
+    },
+  },
+  {
+    id: 'apple-infinity-black-japan',
+    name: 'APPLE INFINITY Black Japan (Bituminous Black)',
+    slug: 'apple-infinity-black-japan',
+    category: 'primers',
+    type: 'Bituminous Enamel / Primer',
+    productCode: 'BLACK-JAPAN',
+    description:
+      'A bituminous black enamel that provides excellent rust protection with a rich, glossy black finish. Weather and water resistant for metal, MS, and wood.',
+    image: '/images/primers.jpg',
+    packSizes: ['200 ml', '500 ml', '1 Litre', '4 Litre', '20 Litre'],
+    verified: true,
+    applications: ['Chassis, pipes, fencing, and moisture-exposed metal/wood', 'Protective glossy black coating'],
+    usage: 'Apply directly or thin slightly with MTO Thinner for brush/dip application.',
+    compatibleSurfaces: ['Metal', 'Mild Steel (MS)', 'Wood'],
+    safetyInfo: 'Combustible. Avoid prolonged skin contact.',
+    tdsAvailable: true,
+    sdsAvailable: true,
+    specifications: {
+      Finish: 'Rich Glossy Black',
+      Resistance: 'Weather, Water & Rust Resistant',
+    },
+  },
+
+  // ==================== PUTTY & FILLERS ====================
+  {
+    id: 'apple-ignite-wall-putty',
+    name: 'APPLE IGNITE Polymer Based Wall Putty',
+    slug: 'apple-ignite-wall-putty',
+    category: 'putty',
+    type: 'Wall Putty',
+    productCode: 'IGNITE-PUTTY',
+    description:
+      'The Creamy Coat Polymer Based Putty. Delivers superior whiteness, fine finish, excellent coverage, strong bonding, easy sanding, and crack resistance.',
+    image: '/images/primers.jpg',
+    packSizes: ['40 kg'],
+    featured: true,
+    verified: true,
+    applications: ['Leveling interior and exterior concrete/plaster walls', 'Creating a smooth white base before primer & paint'],
+    usage: 'Mix with clean water to form a smooth paste. Apply 2 coats with putty blade; sand lightly after drying.',
+    compatibleSurfaces: ['Cement Plaster', 'Concrete', 'Precast Walls'],
+    safetyInfo: 'Contains cementitious/polymer powder. Wear dust mask while mixing and sanding.',
+    tdsAvailable: true,
+    sdsAvailable: true,
+    specifications: {
+      Type: 'Polymer Based Wall Putty',
+      Finish: 'Superior Whiteness & Fine Finish',
+      PackSize: '40 kg Bag',
+    },
+  },
+  {
+    id: 'apple-infinity-knife-putty',
+    name: 'APPLE INFINITY Knife Putty Filler',
+    slug: 'apple-infinity-knife-putty',
+    category: 'putty',
+    type: 'Metal Knife Putty',
+    productCode: 'KNIFE-PUTTY',
+    description:
+      'Excellent for the metal industry. Provides strong adhesion, smooth metal finishing, and fills dents & scratches on metal fabrication, cabinets, and industrial components.',
+    image: '/images/primers.jpg',
+    packSizes: ['200 g', '500 g', '1 kg'],
+    verified: true,
+    applications: ['Filling dents, weld marks, and scratches on metal', 'Metal fabrication, cabinets, and industrial components'],
+    usage: 'Apply thin layers with a putty knife over primed metal. Allow to dry and sand smooth.',
+    compatibleSurfaces: ['Mild Steel', 'Metal Cabinets', 'Industrial Components'],
+    safetyInfo: 'Flammable. Use in ventilated areas.',
+    tdsAvailable: true,
+    sdsAvailable: true,
+    specifications: {
+      Use: 'Metal Industry & Fabrication',
+      Properties: 'Fills Dents & Scratches, Smooth Sanding',
+    },
+  },
+
+  // ==================== WOOD COATINGS ====================
+  {
+    id: 'a1-super-coat-french-polish',
+    name: 'A-1 Super Coat French Polish',
+    slug: 'a1-super-coat-french-polish',
+    category: 'wood',
+    type: 'French Polish',
+    productCode: 'A1-FP',
+    description:
+      'Ready-to-use spirit polish offering single-coat high covering for an unmatched glass-like effect. Fast drying with excellent clarity, depth, and long-lasting shine.',
+    image: '/images/wood.jpg',
+    packSizes: ['200 ml', '450 ml', '900 ml', '4.5 Litre', '18 Litre'],
+    featured: true,
+    verified: true,
+    applications: ['Fine wooden furniture, doors, and interior woodwork', 'Traditional hand-rubbed or brush French polishing'],
+    usage: 'Sand wood smooth, clean dust, and apply evenly with a soft brush or muslin pad.',
+    compatibleSurfaces: ['Teak', 'Sheesham', 'Plywood', 'Veneer & Hardwoods'],
+    safetyInfo: 'Flammable spirit-based product. Keep away from open flames.',
+    tdsAvailable: true,
+    sdsAvailable: true,
+    specifications: {
+      Type: 'Ready-to-Use Spirit Polish',
+      Finish: 'Rich Glass-Like Finish',
+      Drying: 'Fast Drying Formula',
+    },
+  },
+  {
+    id: 'wood-coat-french-polish',
+    name: 'WOOD COAT Economical Wood Finish',
+    slug: 'wood-coat-french-polish',
+    category: 'wood',
+    type: 'Wood Polish',
+    productCode: 'WOOD-COAT',
+    description:
+      'An affordable wood polish for routine furniture polishing, offering a smooth finish and dependable protection.',
+    image: '/images/wood.jpg',
+    packSizes: ['1 Litre'],
+    verified: true,
+    applications: ['Routine furniture polishing and maintenance', 'Economical wood finishing'],
+    usage: 'Apply evenly on sanded, clean wood surfaces.',
+    compatibleSurfaces: ['Interior Woodwork', 'Furniture', 'Doors'],
+    safetyInfo: 'Flammable. Store in a cool, ventilated place.',
+    tdsAvailable: true,
+    sdsAvailable: false,
+    specifications: {
+      Type: 'Economical French Polish',
+      PackSize: '1 Litre',
+    },
+  },
+  {
+    id: 'apple-infinity-sanding-sealer',
+    name: 'APPLE INFINITY Sanding Sealer',
+    slug: 'apple-infinity-sanding-sealer',
+    category: 'wood',
+    type: 'Sanding Sealer',
+    productCode: 'SAND-SEALER',
+    description:
+      'Build the perfect foundation. Creates a smooth, uniform surface for superior adhesion and enhanced topcoat performance with excellent filling and easy sanding.',
+    image: '/images/wood.jpg',
+    packSizes: ['1 Litre'],
+    verified: true,
+    applications: ['Sealing wood pores prior to melamine or NC topcoats', 'Interior furniture preparation'],
+    usage: 'Thin with SHINE-OL NC Thinner, apply 1–2 coats, and sand smooth with fine abrasive paper.',
+    compatibleSurfaces: ['Interior Furniture', 'Veneer', 'Hardwood'],
+    safetyInfo: 'Flammable. Use in well-ventilated areas.',
+    tdsAvailable: true,
+    sdsAvailable: true,
+    specifications: {
+      Properties: 'Excellent Filling & Easy Sanding',
+      Use: 'Interior Furniture Base Coat',
+    },
+  },
+  {
+    id: 'apple-infinity-melamine',
+    name: 'APPLE INFINITY Melamine (Glossy / Matt)',
+    slug: 'apple-infinity-melamine',
+    category: 'wood',
+    type: 'Melamine Wood Coating',
+    productCode: 'MELAMINE-GM',
+    description:
+      'Premium protection with an elegant finish. A durable melamine coating delivering excellent hardness, scratch resistance, chemical resistance, and smooth professional finish.',
+    image: '/images/wood.jpg',
+    variants: ['Glossy', 'Matt'],
+    packSizes: ['1 Litre'],
+    verified: true,
+    applications: ['Dining tables, wardrobes, kitchen cabinets, and office furniture', 'High-durability interior wood finishing'],
+    usage: 'Mix base with hardener as directed, thin with MAROTI A1-2000 Melamine Thinner, and spray apply.',
+    compatibleSurfaces: ['Sealed Wood', 'Veneer', 'Interior Furniture'],
+    safetyInfo: 'Flammable. Wear mask and gloves during spray application.',
+    tdsAvailable: true,
+    sdsAvailable: true,
+    specifications: {
+      Finishes: 'Glossy & Matt',
+      Resistance: 'Scratch & Chemical Resistant',
+    },
+  },
+
+  // ==================== WATERPROOFING & ROOF COATINGS ====================
+  {
+    id: 'apple-damptite',
+    name: 'APPLE DAMPTITE Elastomeric Waterproofing Compound',
+    slug: 'apple-damptite',
+    category: 'protection',
+    type: 'Waterproofing Compound',
+    productCode: 'DAMPTITE-5Y',
+    description:
+      'Elastomeric waterproofing compound with Nano Fibre Technology. Delivers high crack-bridging performance, strong adhesion on concrete & plaster, UV & weather resistance, and 5-year waterproof protection.',
+    image: '/images/protection.jpg',
+    packSizes: ['1 Litre', '4 Litre', '10 Litre', '20 Litre'],
+    featured: true,
+    verified: true,
+    applications: ['Rooftops & Terraces', 'Bathrooms & Wet Areas', 'Exterior Walls', 'Basements & Water Tanks'],
+    usage: 'Clean surface thoroughly. Apply 2–3 coats by brush or roller perpendicular to each other.',
+    compatibleSurfaces: ['Concrete', 'Cement Plaster', 'Terrace Slabs', 'Masonry'],
+    safetyInfo: 'Water-based, non-toxic. Wash tools with water immediately after use.',
+    tdsAvailable: true,
+    sdsAvailable: true,
+    specifications: {
+      Technology: 'Nano Fibre Elastomeric Technology',
+      Warranty: '5 Year Waterproof Protection*',
+      Resistance: 'UV, Weather & Crack Bridging',
+    },
+  },
+  {
+    id: 'apple-cool-plus',
+    name: 'APPLE COOL PLUS Heat Reflecting Roof Coating',
+    slug: 'apple-cool-plus',
+    category: 'protection',
+    type: 'Heat Reflective Coating',
+    productCode: 'COOL-PLUS',
+    description:
+      'Heat reflecting roof coating providing up to 10°C reduction in roof surface temperature. Reflects solar heat, reduces indoor temperature, saves energy, and offers a long-lasting weather-resistant acrylic finish.',
+    image: '/images/protection.jpg',
+    packSizes: ['1 kg', '5 kg', '10 kg', '20 kg'],
+    featured: true,
+    verified: true,
+    applications: ['Residential & industrial rooftops', 'Metal sheds, concrete terraces, and polycarbonate roofs'],
+    usage: 'Clean roof of dust and algae. Apply 2 coats undiluted or lightly diluted as per surface.',
+    compatibleSurfaces: ['Metal', 'Cement Concrete', 'Asphalt', 'Tile', 'Wood', 'Polycarbonate'],
+    safetyInfo: 'Water-based, eco-friendly. Store away from freezing temperatures.',
+    tdsAvailable: true,
+    sdsAvailable: true,
+    specifications: {
+      Cooling: 'Up to 10°C Surface Temperature Reduction*',
+      Finish: 'Long-Lasting Acrylic Finish',
+      Benefit: 'Energy Saving & Weather Resistant',
+    },
+  },
+
+  // ==================== REMOVERS & SPECIALTY ====================
+  {
+    id: 'stripp-now-paint-remover',
+    name: 'STRIPP NOW Paint Remover',
+    slug: 'stripp-now-paint-remover',
+    category: 'adhesives',
+    type: 'Paint Remover',
+    productCode: 'STRIPP-NOW',
+    description:
+      'Industrial-grade fast-acting paint remover (15 Second Challenge) to strip old coatings, polish, and lacquer from metal, wood, or walls without disturbing the base surface.',
+    image: '/images/adhesives.jpg',
+    packSizes: ['500 ml', '1 Litre', '5 Litre'],
+    featured: true,
+    verified: true,
+    applications: [
+      'Removing multiple layers of old enamel, lacquer, or polish',
+      'Refurbishing metal gates, wooden furniture, and walls',
+    ],
+    usage: 'Apply liberally with a brush, wait for coating to blister/soften, and scrape off cleanly.',
+    compatibleSurfaces: ['Metal', 'Wood', 'Walls'],
+    safetyInfo: 'POISON — Keep out of reach of children. Non-burning, non-caustic formula; use gloves and eye protection.',
+    tdsAvailable: true,
+    sdsAvailable: true,
+    specifications: {
+      Action: '15 Second Challenge Fast-Acting Formula',
+      Safety: 'Non-Burning, Non-Caustic',
+      Grade: 'Industrial Grade',
+    },
+  },
 ]
-// Product categories without confirmed individual products yet (not shown as stock):
-export const pendingCategories = ['Wall Putty', 'Waterproofing Solutions', 'Adhesives', 'Damp-Proof Solutions', 'Heat-Reflective Coatings', 'Industrial Coatings', 'Infrastructure Coatings', 'Surface Protection Solutions']
+
+export const pendingCategories: string[] = []

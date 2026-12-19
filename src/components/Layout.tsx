@@ -56,7 +56,9 @@ export default function Layout({ children }: { children: ReactNode }) {
       <div className="spectrum-bar" aria-hidden="true" />
       <header className="nav">
         <Link to="/" className="logo">
-          <img src="/invento-logo.jpg" alt="INVENTO logo" className="logo-img" />
+          <span className="logo-wrap">
+            <img src="/invento-logo.png" alt="INVENTO logo" className="logo-img" />
+          </span>
           <span>INVENTO</span>
         </Link>
         <nav className={open ? 'links open' : 'links'} aria-label="Main">
@@ -65,14 +67,11 @@ export default function Layout({ children }: { children: ReactNode }) {
               {l}
             </NavLink>
           ))}
-          <Link to="/products" className="btn-paint-nav">
-            <Paintbrush size={15} />
-            <span>Explore Products</span>
-          </Link>
         </nav>
         <div className="navr">
           <button type="button" onClick={openDrawer} className="cartbtn" aria-label={`Cart, ${units} items`}>
             <ShoppingBag size={18} />
+            <span>Cart</span>
             <b>{units}</b>
           </button>
           <button className="burger" aria-label="Menu" onClick={() => setOpen(!open)}>
@@ -126,7 +125,9 @@ export default function Layout({ children }: { children: ReactNode }) {
         <div className="ft-main">
           <div className="ft-brand">
             <div className="logo">
-              <img src="/invento-logo.jpg" alt="INVENTO logo" className="logo-img" />
+              <span className="logo-wrap">
+            <img src="/invento-logo.png" alt="INVENTO logo" className="logo-img" />
+          </span>
               <span>INVENTO</span>
             </div>
             <h4>{SITE.tagline}</h4>
@@ -159,13 +160,14 @@ export default function Layout({ children }: { children: ReactNode }) {
         </div>
 
         <div className="ft-bottom">
-          <span>© {new Date().getFullYear()} <b>INVENTO Coats</b>. All rights reserved.</span>
           <span>
-            Crafted by{' '}
+            © {new Date().getFullYear()} <b>INVENTO Coats</b>. All rights reserved. ·{' '}
+            <Link to="/privacy-policy">Privacy Policy</Link>
+          </span>
+          <span>
+            Developed by{' '}
             <a
-              href={`https://wa.me/917223861653?text=${encodeURIComponent(
-                'Hello Ameroids Tech Studio, I was redirected from the Invento Paint website. Can we talk?'
-              )}`}
+              href="https://ameroids.in"
               target="_blank"
               rel="noreferrer"
             >

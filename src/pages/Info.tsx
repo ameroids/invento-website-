@@ -36,9 +36,7 @@ export const About = () => {
     { n: '04', title: 'Operational discipline', color: '#1e88e5', desc: 'Process-led manufacturing, from raw material to the finished can.' },
   ]
   const founders = [
-    { name: 'Founder Name 1', role: 'Co-Founder & Managing Director', img: '/images/founder-1.jpg', color: '#e53935', rot: '-5deg' },
-    { name: 'Founder Name 2', role: 'Co-Founder & Operations Head', img: '/images/founder-2.jpg', color: '#fb8c00', rot: '2deg' },
-    { name: 'Founder Name 3', role: 'Co-Founder & R&D Lead', img: '/images/founder-3.jpg', color: '#1e88e5', rot: '-3deg' },
+    { name: 'Founder Name', role: 'Founder & Managing Director', img: '/images/founder-1.jpg', color: '#e53935', rot: '-2deg' },
   ]
   return (
     <>
@@ -91,8 +89,8 @@ export const About = () => {
       </section>
 
       <section className="wrap sec" style={{ textAlign: 'center', paddingTop: 10 }}>
-        <span className="tag">Founders</span>
-        <h2>The minds behind INVENTO.</h2>
+        <span className="tag">Founder</span>
+        <h2>The mind behind INVENTO.</h2>
         <div className="ab-chips">
           {founders.map((f) => (
             <div key={f.name} className="ab-chip ab-founder-chip" style={{ '--rot': f.rot } as React.CSSProperties}>
@@ -261,9 +259,16 @@ export const Manufacturing = () => {
         </div>
 
         <div className="mfg-trust">
-          <div>
-            <small>MANUFACTURER</small>
-            <strong>{SITE.maker}</strong>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            <img
+              src="/images/gopi-logo.jpg"
+              alt="GOPI INDUSTRIES logo"
+              style={{ width: 52, height: 52, borderRadius: '50%', objectFit: 'cover', background: '#fff', flexShrink: 0 }}
+            />
+            <div>
+              <small>MANUFACTURER</small>
+              <strong>{SITE.maker}</strong>
+            </div>
           </div>
           <div>
             <small>PLANT LOCATION</small>
@@ -526,3 +531,24 @@ export function Contact() {
     </>
   )
 }
+
+export const PrivacyPolicy = () => (
+  <Page t="Privacy Policy">
+    <p className="lead">
+      {SITE.brand} (manufactured by {SITE.maker}) respects your privacy and is committed to protecting the personal information you share with us.
+    </p>
+    <h3>1. Information We Collect</h3>
+    <p>
+      When you submit an enquiry, request a quote, or contact us via WhatsApp or email, we may collect your name, company name, phone number, email address, city/state, and project requirements.
+    </p>
+    <h3>2. How We Use Your Information</h3>
+    <p>
+      We use your details solely to respond to product enquiries, prepare quotes, provide technical data sheets (TDS/SDS), and coordinate order or dealership support. We do not sell or rent your personal information to third parties.
+    </p>
+    <h3>3. Data Security &amp; Contact</h3>
+    <p>
+      For any privacy-related questions or to request removal of your contact details, please reach out to us at{' '}
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or {SITE.whatsappDisplay} ({SITE.address}).
+    </p>
+  </Page>
+)
