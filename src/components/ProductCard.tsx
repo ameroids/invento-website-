@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
-import { Plus, Minus } from 'lucide-react'
+import { Plus, Minus, MessageCircle } from 'lucide-react'
 import { Product } from '../data/products'
 import { catName } from '../data/categories'
 import { useCart } from '../context/CartContext'
+import { waLink, productMessage } from '../utils/whatsapp'
 
 export const Img = ({ p, big }: { p: Product; big?: boolean }) => {
   const src = p.image || `/images/${p.category}.jpg`
@@ -64,10 +65,24 @@ export default function ProductCard({ p }: { p: Product }) {
               </button>
             </div>
           ) : (
-            <button className="btn dark" onClick={() => add(p.id, 1)}>
+            <button
+              type="button"
+              className="btn dark"
+              onClick={() => add(p.id, 1)}
+            >
               Add to Cart
             </button>
           )}
+          <a
+            href={waLink(productMessage(p))}
+            target="_blank"
+            rel="noreferrer"
+            className="btn ghost"
+            aria-label={`WhatsApp enquiry for ${p.name}`}
+            title="Enquire on WhatsApp"
+          >
+            <MessageCircle size={15} /> WhatsApp
+          </a>
         </div>
       </div>
     </article>

@@ -239,6 +239,46 @@ export const Manufacturing = () => {
           </div>
         </div>
       </section>
+
+      <section className="wrap sec" style={{ paddingTop: 10 }}>
+        <span className="tag">Inside GOPI INDUSTRIES · Amravati</span>
+        <h2>Production, quality testing &amp; packaging.</h2>
+        <div className="mfg-gallery">
+          {[
+            { img: '/images/paints.jpg', title: 'High-Speed Dispersion', sub: 'Automated mixing & tinting lines' },
+            { img: '/images/primers.jpg', title: 'Quality & Viscosity Lab', sub: 'Batch-to-batch shade & gloss checks' },
+            { img: '/images/thinners.jpg', title: 'Solvent & Thinner Blending', sub: 'Precision formulation for THIN-OL' },
+            { img: '/images/protection.jpg', title: 'Automated Packaging', sub: 'Sealed 900 ml, 1L, 4L & 20L packs' },
+          ].map((g) => (
+            <div key={g.title} className="mfg-gcard">
+              <img src={g.img} alt={g.title} loading="lazy" />
+              <div className="mfg-gbody">
+                <h4>{g.title}</h4>
+                <p>{g.sub}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mfg-trust">
+          <div>
+            <small>MANUFACTURER</small>
+            <strong>{SITE.maker}</strong>
+          </div>
+          <div>
+            <small>PLANT LOCATION</small>
+            <strong>{SITE.address}</strong>
+          </div>
+          <div>
+            <small>QUALITY STANDARD</small>
+            <strong>ISO-Aligned Batch QC</strong>
+          </div>
+          <div>
+            <small>DIRECT DESK</small>
+            <strong>{SITE.whatsappDisplay}</strong>
+          </div>
+        </div>
+      </section>
     </>
   )
 }
@@ -376,6 +416,111 @@ export function Contact() {
           <p className="mut" style={{ textAlign: 'center', fontSize: '0.8rem', marginTop: 12 }}>
             Your details go straight to WhatsApp. Nothing is stored on this page.
           </p>
+        </div>
+      </section>
+
+      <section className="wrap sec" style={{ paddingTop: 10 }}>
+        <span className="tag">Dedicated Enquiries</span>
+        <h2>Choose your journey with INVENTO.</h2>
+        <div className="ct-journeys">
+          <form
+            className="ct-jcard"
+            onSubmit={(e) => {
+              e.preventDefault()
+              const fd = new FormData(e.currentTarget)
+              const msg = `Dealer Partnership Enquiry\nName & Firm: ${fd.get('firm')}\nTerritory: ${fd.get('territory')}\nBusiness Type: ${fd.get('btype')}`
+              window.open(waLink(msg), '_blank', 'noopener,noreferrer')
+            }}
+          >
+            <h3>Become an INVENTO Dealer</h3>
+            <p>Partner with us for retail distribution in your city or region.</p>
+            <input name="firm" type="text" placeholder="Your Name & Firm" required />
+            <input name="territory" type="text" placeholder="City / Territory" required />
+            <select name="btype" defaultValue="Paint & Hardware Store" required>
+              <option>Paint &amp; Hardware Store</option>
+              <option>Regional Distributor</option>
+              <option>Building Material Supplier</option>
+            </select>
+            <button type="submit" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
+              Apply on WhatsApp →
+            </button>
+          </form>
+
+          <form
+            className="ct-jcard"
+            onSubmit={(e) => {
+              e.preventDefault()
+              const fd = new FormData(e.currentTarget)
+              const msg = `Industrial / Bulk Enquiry\nProduct: ${fd.get('product')}\nEstimated Volume: ${fd.get('volume')}\nDelivery Location: ${fd.get('location')}`
+              window.open(waLink(msg), '_blank', 'noopener,noreferrer')
+            }}
+          >
+            <h3>Industrial &amp; Bulk Enquiries</h3>
+            <p>Direct supply for factories, OEMs, and large projects.</p>
+            <input name="product" type="text" placeholder="Product (e.g. THIN-OL, Primer)" required />
+            <input name="volume" type="text" placeholder="Estimated Volume (e.g. 500 L)" required />
+            <input name="location" type="text" placeholder="Delivery Location" required />
+            <button type="submit" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
+              Request Quote on WhatsApp →
+            </button>
+          </form>
+
+          <form
+            className="ct-jcard"
+            onSubmit={(e) => {
+              e.preventDefault()
+              const fd = new FormData(e.currentTarget)
+              const msg = `Supplier Registration\nCompany: ${fd.get('company')}\nCategory: ${fd.get('category')}\nCity: ${fd.get('city')}`
+              window.open(waLink(msg), '_blank', 'noopener,noreferrer')
+            }}
+          >
+            <h3>Supplier Registration</h3>
+            <p>Supply raw materials, resins, pigments, or packaging.</p>
+            <input name="company" type="text" placeholder="Company Name" required />
+            <select name="category" defaultValue="Raw Materials & Solvents" required>
+              <option>Raw Materials &amp; Solvents</option>
+              <option>Pigments &amp; Resins</option>
+              <option>Cans, Bottles &amp; Packaging</option>
+              <option>Logistics &amp; Machinery</option>
+            </select>
+            <input name="city" type="text" placeholder="City / State" required />
+            <button type="submit" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
+              Register on WhatsApp →
+            </button>
+          </form>
+
+          <form
+            className="ct-jcard"
+            onSubmit={(e) => {
+              e.preventDefault()
+              const fd = new FormData(e.currentTarget)
+              const msg = `Career Application\nName: ${fd.get('name')}\nOpening: ${fd.get('role')}\nResume / Experience: ${fd.get('exp')}`
+              window.open(waLink(msg), '_blank', 'noopener,noreferrer')
+            }}
+          >
+            <h3>Careers at INVENTO</h3>
+            <p>Join our manufacturing, R&amp;D, quality, or sales teams.</p>
+            <input name="name" type="text" placeholder="Full Name" required />
+            <select name="role" defaultValue="Production & Plant Operations" required>
+              <option>Production &amp; Plant Operations</option>
+              <option>Quality &amp; Lab Testing</option>
+              <option>Territory Sales &amp; Distribution</option>
+              <option>Packaging &amp; Dispatch</option>
+            </select>
+            <input name="exp" type="text" placeholder="Experience / Resume Link" required />
+            <div className="row" style={{ gap: 8 }}>
+              <button type="submit" className="btn btn-primary" style={{ flex: 1, justifyContent: 'center' }}>
+                WhatsApp
+              </button>
+              <a
+                className="btn ghost"
+                style={{ flex: 1, justifyContent: 'center' }}
+                href={`mailto:${SITE.email}?subject=${encodeURIComponent('Career Application – INVENTO Coats')}`}
+              >
+                Email
+              </a>
+            </div>
+          </form>
         </div>
       </section>
     </>

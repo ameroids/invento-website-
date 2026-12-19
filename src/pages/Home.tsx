@@ -4,6 +4,7 @@ import { categories, SITE } from '../data/categories'
 import { products } from '../data/products'
 import ProductCard from '../components/ProductCard'
 import HeroRoom from '../components/HeroRoom'
+import ThinolShowcase from '../components/ThinolShowcase'
 import ShadeStudio from '../components/ShadeStudio'
 import PaintCalculator from '../components/PaintCalculator'
 import { useScrollEffects } from '../utils/useScrollEffects'
@@ -32,18 +33,7 @@ export default function Home() {
     <>
       <HeroRoom />
 
-      <section className="wrap sec" data-reveal>
-        <h2>
-          BEYOND COLOUR.
-          <br />
-          BUILT FOR PERFORMANCE.
-        </h2>
-        <p className="lead">
-          INVENTO is a performance-focused paints and coatings brand made by{' '}
-          {SITE.maker}. We work on manufacturing discipline, innovation,
-          reliability and a dealer-first approach to distribution.
-        </p>
-      </section>
+      <ThinolShowcase />
 
       <ShadeStudio />
 

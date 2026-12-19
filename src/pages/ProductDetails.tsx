@@ -20,6 +20,6 @@ export default function ProductDetails() {
       {p.price != null && <p className="price">₹{p.price}</p>}
       <div className="qty"><button aria-label="Decrease" onClick={() => setQty(Math.max(1, qty - 1))}>−</button><span>{qty}</span><button aria-label="Increase" onClick={() => setQty(qty + 1)}>+</button></div>
       <div className="row"><button className="btn dark" disabled={needV || needP} onClick={() => add(p.id, qty, variant || undefined, pack || undefined)}>Add to Cart</button>
-        <a className="btn ghost" href={waLink(productMessage(p))} target="_blank" rel="noreferrer">WhatsApp enquiry</a></div>
+        <a className="btn ghost" href={waLink(`${productMessage(p)}${variant ? ` · Variant: ${variant}` : ''}${pack ? ` · Pack size: ${pack}` : ''}`)} target="_blank" rel="noreferrer">WhatsApp enquiry</a></div>
       {(needV || needP) && <p className="mut">Choose the options above to add this product.</p>}</div></div>
 }

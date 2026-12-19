@@ -55,11 +55,9 @@ export default function HeroRoom() {
             Inventing Tomorrow, Today!
           </span>
           <h1 className="hero2-h1">
-            Colour that
+            Every Surface Has a Story.
             <br />
-            lives on
-            <br />
-            <em>your walls.</em>
+            <em>We Engineer Its Finish.</em>
           </h1>
           <p className="hero2-lead">
             Pick a shade from the INVENTO spectrum and watch the room transform.
@@ -70,8 +68,8 @@ export default function HeroRoom() {
             <Link to="/products" className="btn hero2-btn-p">
               Explore Products <ArrowRight size={16} />
             </Link>
-            <Link to="/about" className="btn line">
-              Discover INVENTO
+            <Link to="/contact" className="btn line">
+              Partner With INVENTO
             </Link>
           </div>
         </div>
