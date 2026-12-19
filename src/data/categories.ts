@@ -1,6 +1,6 @@
 export const SITE = {
   brand: 'INVENTO Coats', maker: 'GOPI INDUSTRIES', tagline: 'Inventing Tomorrow, Today!',
-  whatsapp: '917723868522', whatsappDisplay: '+91 7723868522', email: 'invento.coats@gmail.com',
+  whatsapp: '918958588787', whatsappDisplay: '+91 8958588787', email: 'invento.coats@gmail.com',
   address: 'A-75, MIDC Area, Amravati, Maharashtra – 444607, India.',
 }
 export const categories = [
