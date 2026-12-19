@@ -18,7 +18,7 @@ const SHADES: Shade[] = [
     hex: '#0c1d42',
     mood: 'Architectural depth & bold modern exteriors',
     product: 'INVENTO iPaint Acrylic Emulsion',
-    slug: 'iPaint-acrylic-emulsion',
+    slug: 'tara-shine-luxury-emulsion',
   },
   {
     name: 'Terracotta Warm',
@@ -42,7 +42,7 @@ const SHADES: Shade[] = [
     hex: '#d98a1e',
     mood: 'Sunlit energy & high-visibility accents',
     product: 'INVENTO iPaint Acrylic Emulsion',
-    slug: 'iPaint-acrylic-emulsion',
+    slug: 'tara-shine-luxury-emulsion',
   },
   {
     name: 'Arctic Mist',
