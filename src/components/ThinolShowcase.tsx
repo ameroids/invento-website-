@@ -154,81 +154,15 @@ export default function ThinolShowcase() {
       `}</style>
       <div className="th-hero">
         <div>
-          <div className="th-eyebrow">Hero product · THIN-OL® &amp; THINOL GREEN™</div>
+          <div className="th-eyebrow">Hero product · THIN-OL®</div>
           <h2>
             Beyond colour.
             <span>Built for performance.</span>
           </h2>
           <p className="th-lead">
-            Engineered by {SITE.maker} for superior spreadability, gloss retention, and safer handling. Featuring{' '}
-            <strong style={{ color: '#4ade80' }}>THINOL GREEN™ (900 ml)</strong>,{' '}
-            <strong style={{ color: '#fdd835' }}>THIN-OL® ICM+</strong>,{' '}
-            <strong style={{ color: '#fff' }}>MTO</strong>, and our complete industrial thinner range.
+            Featuring <strong style={{ color: '#4ade80' }}>THINOL GREEN™ (900 ml)</strong>,{' '}
+            <strong style={{ color: '#fdd835' }}>THIN-OL® ICM+</strong>, and <strong style={{ color: '#fff' }}>MTO</strong>.
           </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 18 }}>
-            {['THINOL GREEN 900 ml', '100 ml – 20L Packs', 'MTO & NC Thinners', 'No Flash Point · Low VOC'].map((s) => (
-              <span
-                key={s}
-                style={{
-                  padding: '6px 13px',
-                  borderRadius: 999,
-                  background: s.includes('GREEN') ? 'rgba(74, 222, 128, 0.14)' : 'rgba(255,255,255,0.08)',
-                  border: s.includes('GREEN') ? '1px solid rgba(74, 222, 128, 0.45)' : '1px solid rgba(255,255,255,0.16)',
-                  fontSize: '0.8rem',
-                  color: s.includes('GREEN') ? '#86efac' : '#e2e8f0',
-                }}
-              >
-                {s}
-              </span>
-            ))}
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 18 }}>
-            <Link
-              to="/products/thinol-green"
-              style={{
-                padding: '7px 14px',
-                borderRadius: 999,
-                background: 'rgba(74, 222, 128, 0.18)',
-                border: '1px solid rgba(74, 222, 128, 0.5)',
-                color: '#86efac',
-                fontSize: '0.82rem',
-                fontWeight: 600,
-                textDecoration: 'none',
-              }}
-            >
-              THINOL GREEN (900 ml) →
-            </Link>
-            <Link
-              to="/products/mto-thinner"
-              style={{
-                padding: '7px 14px',
-                borderRadius: 999,
-                background: 'rgba(255,255,255,0.08)',
-                border: '1px solid rgba(255,255,255,0.2)',
-                color: '#f4f5fb',
-                fontSize: '0.82rem',
-                fontWeight: 600,
-                textDecoration: 'none',
-              }}
-            >
-              MTO Thinner →
-            </Link>
-            <Link
-              to="/products?cat=thinners"
-              style={{
-                padding: '7px 14px',
-                borderRadius: 999,
-                background: 'rgba(255,255,255,0.08)',
-                border: '1px solid rgba(255,255,255,0.2)',
-                color: '#f4f5fb',
-                fontSize: '0.82rem',
-                fontWeight: 600,
-                textDecoration: 'none',
-              }}
-            >
-              Full Thinner Range →
-            </Link>
-          </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 22, alignItems: 'center' }}>
             <Link className="th-cta" style={{ marginTop: 0 }} to="/products?cat=thinners">
               Explore THIN-OL <ArrowRight size={18} />
