@@ -4,7 +4,7 @@ import { ArrowRight, MessageCircle } from 'lucide-react'
 import { SITE } from '../data/categories'
 import { waLink } from '../utils/whatsapp'
 
-const MARQUEE_WORDS = ['Volume Additor', 'Gloss Enhancer™', 'ICM+ Formula', 'No Flash Point', 'Pro-Line Series']
+const MARQUEE_WORDS = ['THIN-OL® ICM+', 'THINOL GREEN™', 'MAROTI A1-2000', 'MAROTI SK-800', 'SHINE-OL NC', 'APPLE INFINITY', 'TARA SHINE']
 
 export default function ThinolShowcase() {
   const scRef = useRef<SVGSVGElement>(null)
@@ -154,10 +154,10 @@ export default function ThinolShowcase() {
       `}</style>
       <div className="th-hero">
         <div>
-          <div className="th-eyebrow">Hero product · THIN-OL®</div>
+          <div className="th-eyebrow" style={{ fontSize: 18, letterSpacing: '0.2em' }}>THINOL</div>
           <h2>
-            Beyond colour.
-            <span>Built for performance.</span>
+            Pure Thinning.
+            <span>Zero Compromise.</span>
           </h2>
           <p className="th-lead">
             Featuring <strong style={{ color: '#4ade80' }}>THINOL GREEN™ (900 ml)</strong>,{' '}
@@ -258,16 +258,16 @@ export default function ThinolShowcase() {
               <g id="th-bot">
                 <image
                   href="/images/thinol-bottle.png"
-                  x="-10"
-                  y="0"
-                  width="240"
-                  height="545"
+                  x="-32"
+                  y="-25"
+                  width="284"
+                  height="600"
                   preserveAspectRatio="xMidYMid meet"
                 />
               </g>
             </defs>
             <path d="M350 0H410L590 610H170Z" fill="url(#th-beam)" filter="url(#th-bl)" />
-            <circle cx="380" cy="360" r="240" fill="url(#th-glw)" />
+            <circle cx="380" cy="340" r="260" fill="url(#th-glw)" opacity="1" />
             <g id="th-sp">
               {sparkles.map((s, i) => (
                 <circle
@@ -294,28 +294,28 @@ export default function ThinolShowcase() {
               <circle className="th-dot" cx="336" cy="214" r="5" />
               <circle className="th-ping" style={{ '--i': 0 } as React.CSSProperties} cx="336" cy="214" r="5" />
               <rect x="18" y="104" width="178" height="44" rx="22" />
-              <text x="107" y="132" textAnchor="middle">No Flash Point</text>
+              <text x="107" y="132" textAnchor="middle">No Bad Smell</text>
             </g>
             <g className="th-co" style={{ '--i': 1 } as React.CSSProperties}>
               <path className="th-ld" pathLength="1" style={{ '--i': 1 } as React.CSSProperties} d="M168 316C250 316 270 400 318 418" />
               <circle className="th-dot" cx="318" cy="418" r="5" />
               <circle className="th-ping" style={{ '--i': 1 } as React.CSSProperties} cx="318" cy="418" r="5" />
               <rect x="8" y="294" width="160" height="44" rx="22" />
-              <text x="88" y="322" textAnchor="middle">ICM+ Formula</text>
+              <text x="88" y="322" textAnchor="middle">No Irritation</text>
             </g>
             <g className="th-co" style={{ '--i': 2 } as React.CSSProperties}>
               <path className="th-ld" pathLength="1" style={{ '--i': 2 } as React.CSSProperties} d="M566 196C500 196 470 300 424 372" />
               <circle className="th-dot" cx="424" cy="372" r="5" />
               <circle className="th-ping" style={{ '--i': 2 } as React.CSSProperties} cx="424" cy="372" r="5" />
               <rect x="566" y="174" width="176" height="44" rx="22" />
-              <text x="654" y="202" textAnchor="middle">Volume Additor</text>
+              <text x="654" y="202" textAnchor="middle">No Thinner Mix</text>
             </g>
             <g className="th-co" style={{ '--i': 3 } as React.CSSProperties}>
               <path className="th-ld" pathLength="1" style={{ '--i': 3 } as React.CSSProperties} d="M556 452C510 452 470 480 416 506" />
               <circle className="th-dot" cx="416" cy="506" r="5" />
               <circle className="th-ping" style={{ '--i': 3 } as React.CSSProperties} cx="416" cy="506" r="5" />
               <rect x="556" y="430" width="188" height="44" rx="22" />
-              <text x="650" y="458" textAnchor="middle">Gloss Enhancer™</text>
+              <text x="650" y="458" textAnchor="middle">99.9% Pure MTO</text>
             </g>
           </svg>
         </div>

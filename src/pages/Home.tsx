@@ -6,6 +6,7 @@ import ProductCard from '../components/ProductCard'
 import HeroRoom from '../components/HeroRoom'
 import ThinolShowcase from '../components/ThinolShowcase'
 import ShadeStudio from '../components/ShadeStudio'
+import ProductUniverse from '../components/ProductUniverse'
 import PaintCalculator from '../components/PaintCalculator'
 import { useScrollEffects } from '../utils/useScrollEffects'
 import { waLink, generalMessage } from '../utils/whatsapp'
@@ -25,6 +26,30 @@ const PaintDrip = ({ toDark = false }: { toDark?: boolean }) => (
   </div>
 )
 
+const FEATURED_SLUGS = [
+  'mto-thinner',
+  'maroti-a1-2000',
+  'thinol-green',
+  'maroti-sk-800',
+  'bombay-pu-thinner',
+  'shine-ol-nc-thinner',
+  'stripp-now-paint-remover',
+  'a1-super-coat-french-polish',
+  'apple-infinity-melamine',
+  'apple-infinity-universal-primer',
+  'apple-infinity-enamel',
+  'apple-silvero-aluminium',
+  'apple-infinity-enamel-gold',
+  'apple-infinity-hammertone',
+  'quick-dry-industrial-paints',
+  'apple-acrylic-cement-primer',
+  'tara-shine-luxury-emulsion',
+  'apple-ignite-distemper',
+  'apple-cool-plus',
+  'apple-damptite',
+  'apple-ignite-wall-putty',
+]
+
 export default function Home() {
   document.title = 'INVENTO Coats | Engineered for what’s next'
   useScrollEffects()
@@ -41,29 +66,15 @@ export default function Home() {
 
       <PaintDrip toDark />
 
-      <section className="dark sec">
-        <div className="wrap" data-reveal>
-          <h2>Product universe</h2>
-          <div className="cats">
-            {categories.map((c) => (
-              <Link key={c.id} to={`/products?cat=${c.id}`} className="cat">
-                <span>{c.name}</span>
-                <small>
-                  {products.filter((p) => p.category === c.id).length} listings →
-                </small>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ProductUniverse />
 
       <PaintDrip />
 
       <section className="wrap sec" data-reveal>
         <h2>Featured products</h2>
         <div className="grid">
-          {products
-            .filter((p) => p.featured)
+          {FEATURED_SLUGS.map((slug) => products.find((p) => p.slug === slug))
+            .filter((p): p is NonNullable<typeof p> => Boolean(p))
             .map((p) => (
               <ProductCard key={p.id} p={p} />
             ))}

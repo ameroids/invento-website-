@@ -4057,3 +4057,20 @@ label {
     word-break: break-word;
   }
 }
+
+@media (max-width: 640px) {
+  .shade-studio .studio-preview {
+    min-height: 360px !important;
+  }
+  .shade-studio .studio-info {
+    padding: 18px 16px 16px !important;
+    margin: 0 -16px -16px !important;
+  }
+  .shade-studio .swatch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .shade-studio .swatch-btn {
+    padding: 8px 10px !important;
+  }
+}

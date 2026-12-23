@@ -101,6 +101,67 @@ export default function Layout({ children }: { children: ReactNode }) {
         <MessageCircle />
       </a>
 
+      <section
+        style={{
+          position: 'relative',
+          overflow: 'hidden',
+          background:
+            'radial-gradient(50% 80% at 15% 20%, rgba(251,140,0,0.16), transparent 65%), radial-gradient(50% 80% at 85% 80%, rgba(0,172,193,0.16), transparent 65%), linear-gradient(135deg, #061024 0%, #0d1c3d 55%, #162447 100%)',
+          color: '#f4f7fb',
+          padding: '64px 20px',
+          textAlign: 'center',
+        }}
+      >
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            height: 4,
+            background: 'linear-gradient(90deg, #ff3d5a, #fb8c00, #fdd835, #39f08c, #00acc1, #1e88e5, #8e24aa)',
+          }}
+        />
+        <div className="wrap" style={{ maxWidth: 740, margin: '0 auto', position: 'relative' }}>
+          <span
+            style={{
+              display: 'inline-block',
+              padding: '5px 14px',
+              borderRadius: 999,
+              background: 'rgba(253,216,53,0.12)',
+              border: '1px solid rgba(253,216,53,0.35)',
+              fontSize: '0.74rem',
+              fontWeight: 700,
+              letterSpacing: '0.14em',
+              textTransform: 'uppercase',
+              color: '#fdd835',
+              marginBottom: 14,
+            }}
+          >
+            22+ Years of Trust &amp; Quality · {SITE.brand}
+          </span>
+          <h2 style={{ color: '#ffffff', margin: '0 0 12px', fontSize: 'clamp(1.7rem, 3.2vw, 2.4rem)' }}>
+            Every lasting surface begins with the right coat.
+          </h2>
+          <p style={{ color: '#cbd5e1', margin: '0 auto 24px', maxWidth: 560, lineHeight: 1.65 }}>
+            Need a custom shade, bulk industrial supply, or dealership details from {SITE.maker}? Our team in Amravati is one message away.
+          </p>
+          <div className="row" style={{ justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
+            <a href={waLink(generalMessage())} target="_blank" rel="noreferrer" className="btn spectrum">
+              <MessageCircle size={16} /> Talk to Paint Experts
+            </a>
+            <Link
+              to="/products"
+              className="btn ghost"
+              style={{ color: '#ffffff', borderColor: 'rgba(255,255,255,0.3)', background: 'rgba(255,255,255,0.08)' }}
+            >
+              Browse Full Catalog →
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <footer ref={ftRef} className="ft-wrap">
         <div className="ft-line">
           <div className={`ft-drips${ftVisible ? ' ft-drips-go' : ''}`} aria-hidden="true">
