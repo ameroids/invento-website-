@@ -1,13 +1,13 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
 import Layout from './components/Layout'
-import PaintSplash from './components/PaintSplash'
+import SplashScreen from './components/SplashScreen'
 import Home from './pages/Home'
 import Products from './pages/Products'
 import ProductDetails from './pages/ProductDetails'
 import CartPage from './pages/Cart'
 import { About, Manufacturing, Contact, PrivacyPolicy } from './pages/Info'
 export default function App() {
-  return <><PaintSplash /><Layout><Routes>
+  return <><SplashScreen /><Layout><Routes>
     <Route path="/" element={<Home/>}/><Route path="/about" element={<About/>}/>
     <Route path="/products" element={<Products/>}/><Route path="/products/:slug" element={<ProductDetails/>}/>
     <Route path="/manufacturing" element={<Manufacturing/>}/>
