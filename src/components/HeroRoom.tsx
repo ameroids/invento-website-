@@ -50,10 +50,6 @@ export default function HeroRoom() {
     <section className="hero2">
       <div className="wrap hero2-grid">
         <div>
-          <span className="hero2-tag">
-            <b />
-            Inventing Tomorrow, Today!
-          </span>
           <h1 className="hero2-h1">
             Every Surface Has a Story.
             <br />

@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef } from 'react'
 
 const SP: [number, number, number][] = [
-  [245, 124, 0],   // #f57c00 orange
-  [0, 172, 193],   // #00acc1 cyan
-  [30, 136, 229],  // #1e88e5 blue
-  [142, 36, 170],  // #8e24aa violet
+  [255, 61, 90],   // #ff3d5a coral red
+  [253, 216, 53],  // #fdd835 bright gold
+  [0, 229, 255],   // #00e5ff electric cyan
+  [213, 0, 249],   // #d500f9 vivid magenta
 ]
 
 const cl = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)

@@ -760,7 +760,7 @@ export const products: Product[] = [
     productCode: 'MELAMINE-GM',
     description:
       'Premium protection with an elegant finish. A durable melamine coating delivering excellent hardness, scratch resistance, chemical resistance, and smooth professional finish.',
-    image: '/images/wood.jpg',
+    image: '/images/apple-infinity-tin.jpg',
     variants: ['Glossy', 'Matt'],
     packSizes: ['1 Litre'],
     verified: true,

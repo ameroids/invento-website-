@@ -1,4 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
+
+declare global {
+  namespace JSX {
+    interface IntrinsicElements {
+      'tin-fill': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
+        progress?: string
+        track?: string
+        src?: string
+      }
+    }
+  }
+}
 import { Link } from 'react-router-dom'
 import AboutHeroCanvas from '../components/AboutHeroCanvas'
 import { ShieldCheck, Sparkles, Users, Factory, ArrowRight } from 'lucide-react'
@@ -45,7 +57,6 @@ export const About = () => {
         <div className="ab-blob b1" /><div className="ab-blob b2" /><div className="ab-blob b3" />
         <div className="wrap ab-hero-grid" style={{ position: 'relative' }}>
           <div>
-            <span className="hero2-tag"><b />Manufactured by {SITE.maker} · Amravati</span>
             <h1 className="ab-h1">
               <small>About</small>
               <span className="ab-paint">INVENTO<b>INVENTO</b></span>
@@ -69,20 +80,32 @@ export const About = () => {
       <section className="wrap sec">
         <span className="tag">What we stand for</span>
         <h2>Four things we never compromise on.</h2>
-        <div className="ab-panels">
-          {values.map((v, i) => (
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+            gap: 16,
+            marginTop: 22,
+          }}
+        >
+          {values.map((v) => (
             <div
               key={v.n}
-              className={`ab-pn ${actPanel === i ? 'act' : ''}`}
-              style={{ background: v.color }}
-              onMouseEnter={() => setActPanel(i)}
-              onClick={() => setActPanel(i)}
+              className="ab-val-card"
+              style={{
+                padding: '20px 18px',
+                borderRadius: 18,
+                background: '#ffffff',
+                border: '1px solid rgba(12, 29, 66, 0.1)',
+                borderTop: `4px solid ${v.color}`,
+                boxShadow: '0 8px 22px rgba(12, 29, 66, 0.05)',
+              }}
             >
-              <div className="ab-n">{v.n}</div>
-              <div>
-                <h3>{v.title}</h3>
-                <p>{v.desc}</p>
-              </div>
+              <span style={{ fontSize: '0.78rem', fontWeight: 800, color: v.color, letterSpacing: '0.08em' }}>
+                {v.n}
+              </span>
+              <h3 style={{ margin: '6px 0 6px', fontSize: '1.1rem', color: '#0c1d42' }}>{v.title}</h3>
+              <p className="mut" style={{ margin: 0, fontSize: '0.88rem', lineHeight: 1.55 }}>{v.desc}</p>
             </div>
           ))}
         </div>
@@ -91,13 +114,117 @@ export const About = () => {
       <section className="wrap sec" style={{ textAlign: 'center', paddingTop: 10 }}>
         <span className="tag">Founder</span>
         <h2>The mind behind INVENTO.</h2>
-        <div className="ab-chips">
+        <div style={{ display: 'flex', justifyContent: 'center', marginTop: 26 }}>
           {founders.map((f) => (
-            <div key={f.name} className="ab-chip ab-founder-chip" style={{ '--rot': f.rot } as React.CSSProperties}>
-              <div className="ab-chip-c" style={{ background: f.color }}>
-                <img src={f.img} alt={f.name} className="ab-founder-img" />
+            <div
+              key={f.name}
+              className="ab-val-card"
+              style={{
+                width: '100%',
+                maxWidth: 320,
+                borderRadius: 24,
+                overflow: 'hidden',
+                background: '#ffffff',
+                border: '1px solid rgba(12, 29, 66, 0.12)',
+                boxShadow: '0 18px 44px rgba(12, 29, 66, 0.1)',
+                textAlign: 'center',
+              }}
+            >
+              <div style={{ padding: 12, paddingBottom: 0 }}>
+                <img
+                  src={f.img}
+                  alt={f.name}
+                  style={{
+                    width: '100%',
+                    height: 300,
+                    objectFit: 'cover',
+                    objectPosition: '50% 15%',
+                    borderRadius: 16,
+                    display: 'block',
+                  }}
+                />
               </div>
-              <div className="ab-chip-t">{f.name}<span>{f.role}</span></div>
+              <div style={{ padding: '18px 20px 22px' }}>
+                <div style={{ fontWeight: 800, fontSize: '1.15rem', color: '#0c1d42' }}>{f.name}</div>
+                <div style={{ fontSize: '0.86rem', color: '#64748b', marginTop: 4 }}>{f.role}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="wrap sec" style={{ paddingTop: 10 }}>
+        <span className="tag">Our Product Basket</span>
+        <h2>Complete Coatings &amp; Thinning Range.</h2>
+        <p className="lead" style={{ maxWidth: 660 }}>
+          From next-generation thinners and architectural emulsions to wood finishes, primers, and waterproofing—engineered under one roof at {SITE.maker}.
+        </p>
+        <div
+          style={{
+            marginTop: 20,
+            marginBottom: 42,
+            borderRadius: 22,
+            overflow: 'hidden',
+            background: '#ffffff',
+            border: '1px solid rgba(12, 29, 66, 0.1)',
+            boxShadow: '0 14px 36px rgba(12, 29, 66, 0.08)',
+          }}
+        >
+          <img
+            src="/images/product-basket.jpg"
+            alt="INVENTO Coats Complete Product Basket"
+            style={{ width: '100%', maxHeight: 420, objectFit: 'cover', display: 'block' }}
+          />
+        </div>
+
+        <span className="tag">2002 – 2027 · Our Journey</span>
+        <h2>25 Years of GOPI INDUSTRIES — Milestones Achieved.</h2>
+        <p className="lead" style={{ maxWidth: 680 }}>
+          From a focused regional unit in Amravati to a full-spectrum coatings manufacturer, every step has been built on formulation discipline and dealer trust.
+        </p>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+            gap: 16,
+            marginTop: 22,
+          }}
+        >
+          {[
+            { yr: '2002', color: '#e53935', title: 'Foundation in Amravati', desc: 'GOPI INDUSTRIES established at MIDC Area, Amravati with a focus on high-purity thinners and industrial solvents.' },
+            { yr: '2008', color: '#fb8c00', title: 'Enamels & Wood Finishes', desc: 'Expanded into synthetic enamels, oil primers, and A-1 French Polish for regional dealers and contractors.' },
+            { yr: '2015', color: '#00acc1', title: 'Architectural & Waterproofing', desc: 'Launched acrylic emulsions, distempers, wall putty, and elastomeric waterproofing solutions.' },
+            { yr: '2022', color: '#1e88e5', title: 'THIN-OL® & Pro-Line Series', desc: 'Introduced THIN-OL® ICM+ and Gloss Enhancer™ technology—setting a new benchmark for low-odour thinning.' },
+            { yr: '2027', color: '#8e24aa', title: 'INVENTO Coats Pan-India', desc: 'Scaling THINOL GREEN™ and the 27+ product INVENTO universe across industrial and architectural markets.' },
+          ].map((m) => (
+            <div
+              key={m.yr}
+              className="ab-val-card"
+              style={{
+                padding: '22px 18px',
+                borderRadius: 18,
+                background: '#ffffff',
+                border: '1px solid rgba(12, 29, 66, 0.1)',
+                borderTop: `4px solid ${m.color}`,
+                boxShadow: '0 8px 24px rgba(12, 29, 66, 0.05)',
+              }}
+            >
+              <span
+                style={{
+                  display: 'inline-block',
+                  padding: '3px 10px',
+                  borderRadius: 999,
+                  background: '#0c1d42',
+                  color: '#fdd835',
+                  fontSize: '0.78rem',
+                  fontWeight: 800,
+                  marginBottom: 10,
+                }}
+              >
+                {m.yr}
+              </span>
+              <h3 style={{ margin: '0 0 6px', fontSize: '1.05rem', color: '#0c1d42' }}>{m.title}</h3>
+              <p className="mut" style={{ margin: 0, fontSize: '0.88rem', lineHeight: 1.55 }}>{m.desc}</p>
             </div>
           ))}
         </div>
@@ -115,7 +242,26 @@ export const About = () => {
               <Link to="/products" className="btn spectrum">Explore Products <ArrowRight size={16} /></Link>
             </div>
           </div>
-          <div className="ab-card ab-addr">
+          <div
+            className="ab-card ab-addr"
+            style={{
+              background: 'linear-gradient(135deg, #071126 0%, #0d1c3d 65%, #162447 100%)',
+              border: '1px solid rgba(255,255,255,0.12)',
+            }}
+          >
+            <img
+              src="/images/gopi-logo.jpg"
+              alt="GOPI INDUSTRIES logo"
+              style={{
+                width: 72,
+                height: 72,
+                borderRadius: '50%',
+                objectFit: 'cover',
+                background: '#ffffff',
+                marginBottom: 16,
+                boxShadow: '0 8px 24px rgba(0,0,0,0.35)',
+              }}
+            />
             <small>Manufacturing &amp; Head Office</small>
             <h3>{SITE.maker}</h3>
             <p>{SITE.address}</p>
@@ -185,36 +331,13 @@ export const Manufacturing = () => {
         <h2>Watch a batch come to life.</h2>
         <p className="lead">Scroll through the stages. The tank fills, and the colour changes, as each step is completed.</p>
 
-        <div className="mfg-proc">
+        <div id="mfg-process" className="mfg-proc">
           <div className="mfg-can">
-            <svg viewBox="0 0 320 400">
-              <defs>
-                <clipPath id="mfg-in"><rect x="50" y="86" width="220" height="276" rx="14" /></clipPath>
-                <linearGradient id="mfg-gl" x1="0" x2="1">
-                  <stop offset="0" stopColor="#fff" stopOpacity=".55" />
-                  <stop offset=".25" stopColor="#fff" stopOpacity="0" />
-                  <stop offset=".8" stopColor="#000" stopOpacity="0" />
-                  <stop offset="1" stopColor="#000" stopOpacity=".14" />
-                </linearGradient>
-              </defs>
-              <rect x="50" y="86" width="220" height="276" rx="14" fill="#e9eef9" />
-              <g clipPath="url(#mfg-in)">
-                <g className="mfg-liq" style={{ transform: `translateY(${active.fillY}px)` }}>
-                  <g transform="translate(50 86)">
-                    <g className="mfg-wv">
-                      <path fill={active.color} d="M0 12Q55-4 110 12T220 12T330 12T440 12V320H0Z" />
-                    </g>
-                  </g>
-                </g>
-              </g>
-              <rect x="50" y="86" width="220" height="276" rx="14" fill="url(#mfg-gl)" stroke="#071126" strokeWidth="5" />
-              <rect x="36" y="70" width="248" height="26" rx="10" fill="#071126" />
-              <rect x="36" y="354" width="248" height="22" rx="10" fill="#071126" />
-              <rect x="85" y="195" width="150" height="84" rx="14" fill="#fff" opacity=".92" />
-              <text x="160" y="232" textAnchor="middle" fontFamily="Cormorant Garamond, serif" fontWeight="900" fontSize="26" fill="#071126">INVENTO</text>
-              <text x="160" y="255" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontWeight="800" fontSize="10" letterSpacing="3" fill="#071126" opacity=".55">COATS</text>
-              <path d="M78 70v-26q82-34 164 0v26" fill="none" stroke="#071126" strokeWidth="6" strokeLinecap="round" />
-            </svg>
+            <tin-fill
+              src="/tin.webp"
+              track="#mfg-process"
+              style={{ display: 'block', width: '100%', maxWidth: 320, minHeight: 320, margin: '0 auto' }}
+            />
             <div className="mfg-lbl" style={{ color: active.color }}>
               Stage {active.n} · {active.title}
             </div>
@@ -240,7 +363,7 @@ export const Manufacturing = () => {
 
       <section className="wrap sec" style={{ paddingTop: 10 }}>
         <span className="tag">Inside GOPI INDUSTRIES · Amravati</span>
-        <h2>Production, quality testing &amp; packaging.</h2>
+        <h2>Production, quality testing, packaging &amp; dispatching.</h2>
         <div className="mfg-gallery">
           {[
             { img: '/images/paints.jpg', title: 'High-Speed Dispersion', sub: 'Automated mixing & tinting lines' },
@@ -334,9 +457,9 @@ export function Contact() {
         <div className="wrap" style={{ position: 'relative' }}>
           <span className="tag" style={{ color: '#fb8c00' }}>Contact</span>
           <h1 className="ct-h1">
-            Let’s colour
+            Discovering
             <br />
-            your next <em>project.</em>
+            <em>liquids......</em>
           </h1>
           <p className="lead" style={{ color: '#cbd5e1', maxWidth: 560 }}>
             Tell us what you’re painting, protecting or building. We’ll reply on WhatsApp.
