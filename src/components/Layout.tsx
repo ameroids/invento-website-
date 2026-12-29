@@ -78,7 +78,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             {open ? <X /> : <Menu />}
           </button>
         </div>
-        {true && (
+        {scrolled && (
           <svg className="nav-drip" viewBox="0 0 1440 18" preserveAspectRatio="none" aria-hidden="true">
             <path
               fill="rgba(7, 17, 38, 0.94)"
@@ -148,8 +148,17 @@ export default function Layout({ children }: { children: ReactNode }) {
             Need a custom shade, bulk industrial supply, or dealership details from {SITE.maker}? Our team in Amravati is one message away.
           </p>
           <div className="row" style={{ justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
-            <a href={waLink(generalMessage())} target="_blank" rel="noreferrer" className="btn spectrum">
-              <MessageCircle size={16} /> Talk to Paint Experts
+            <a href="tel:+918552813000" className="btn spectrum" style={{ fontWeight: 800 }}>
+              Dealer Helpline: 85528 13000
+            </a>
+            <a
+              href={waLink(generalMessage())}
+              target="_blank"
+              rel="noreferrer"
+              className="btn ghost"
+              style={{ color: '#fdd835', borderColor: 'rgba(253,216,53,0.45)', background: 'rgba(253,216,53,0.1)' }}
+            >
+              <MessageCircle size={16} /> WhatsApp Us
             </a>
             <Link
               to="/products"

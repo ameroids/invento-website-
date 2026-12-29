@@ -134,9 +134,12 @@ export const About = () => {
                 <img
                   src={f.img}
                   alt={f.name}
+                  loading="eager"
+                  decoding="sync"
                   style={{
                     width: '100%',
-                    height: 300,
+                    height: 'auto',
+                    maxHeight: 340,
                     objectFit: 'cover',
                     objectPosition: '50% 15%',
                     borderRadius: 16,
@@ -455,7 +458,6 @@ export function Contact() {
       <section className="ct-hero">
         <div className="ab-blob b1" /><div className="ab-blob b2" /><div className="ab-blob b3" />
         <div className="wrap" style={{ position: 'relative' }}>
-          <span className="tag" style={{ color: '#fb8c00' }}>Contact</span>
           <h1 className="ct-h1">
             Discovering
             <br />
@@ -464,6 +466,15 @@ export function Contact() {
           <p className="lead" style={{ color: '#cbd5e1', maxWidth: 560 }}>
             Tell us what you’re painting, protecting or building. We’ll reply on WhatsApp.
           </p>
+          <div style={{ marginTop: 18 }}>
+            <a
+              href="tel:+918552813000"
+              className="btn spectrum"
+              style={{ fontWeight: 800, fontSize: '1rem', padding: '12px 24px' }}
+            >
+              Dealer Helpline: 85528 13000
+            </a>
+          </div>
         </div>
         <div className="ct-drips" aria-hidden="true">
           {drips.map((d, i) => (

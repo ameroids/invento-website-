@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, MessageCircle } from 'lucide-react'
 import { SITE } from '../data/categories'
@@ -6,8 +6,50 @@ import { waLink } from '../utils/whatsapp'
 
 const MARQUEE_WORDS = ['THIN-OL® ICM+', 'THINOL GREEN™', 'MAROTI A1-2000', 'MAROTI SK-800', 'SHINE-OL NC', 'APPLE INFINITY', 'TARA SHINE']
 
+const ACCENT_COLORS = ['#fdd835', '#ff8f1a', '#4ade80', '#38bdf8', '#c084fc']
+
 export default function ThinolShowcase() {
   const scRef = useRef<SVGSVGElement>(null)
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const [colorIdx, setColorIdx] = useState(0)
+
+  useEffect(() => {
+    const id = window.setInterval(() => setColorIdx((i) => (i + 1) % ACCENT_COLORS.length), 3500)
+    return () => clearInterval(id)
+  }, [])
+
+  const accent = ACCENT_COLORS[colorIdx]
+
+  useEffect(() => {
+    const cv = canvasRef.current
+    if (!cv) return
+    const ctx = cv.getContext('2d')
+    if (!ctx) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const d = ctx.createImageData(228, 68)
+    let raf = 0
+    const draw = (now: number) => {
+      const k = (reduce ? 0 : now) / 1400
+      for (let y = 0; y < 68; y++) {
+        for (let x = 0; x < 228; x++) {
+          const u = x / 11
+          const v = y / 5
+          const w = Math.sin(u + Math.sin(v + k)) + Math.sin(v * 1.3 + Math.sin(u * 0.7 - k))
+          const l = Math.pow(Math.max(0, 1 - Math.abs(w)), 5)
+          const e = Math.max(0, 1 - Math.hypot((x - 114) / 114, (y - 34) / 34))
+          const i = (y * 228 + x) * 4
+          d.data[i] = 255
+          d.data[i + 1] = 190
+          d.data[i + 2] = 105
+          d.data[i + 3] = l * e * 230
+        }
+      }
+      ctx.putImageData(d, 0, 0)
+      if (!reduce) raf = requestAnimationFrame(draw)
+    }
+    raf = requestAnimationFrame(draw)
+    return () => cancelAnimationFrame(raf)
+  }, [])
 
   useEffect(() => {
     const sc = scRef.current
@@ -122,8 +164,21 @@ export default function ThinolShowcase() {
         .th-lead { margin: 22px 0 0; max-width: 520px; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.7; color: #c9cfec; }
         .th-cta { display: inline-flex; align-items: center; gap: 12px; margin-top: 30px; font: 700 16px 'DM Sans', sans-serif; color: #050a22; background: #fdd835; border: 2px solid #fdd835; border-radius: 99px; padding: 15px 30px; text-decoration: none; transition: transform .2s, box-shadow .2s; }
         .th-cta:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(253,216,53,.3); }
-        .th-stage { justify-self: center; width: min(100%, 720px); }
-        .th-stage svg { width: 100%; height: auto; display: block; overflow: visible; }
+        .th-stage { justify-self: center; width: min(100%, 720px); position: relative; aspect-ratio: 760 / 700; overflow: hidden; }
+        .th-stage > * { position: absolute; }
+        .th-fx { pointer-events: none; }
+        #th-glow { inset: 0; background: radial-gradient(ellipse 25% 29% at 50% 37%, #ffb65ccc, #c8702855 45%, #0000 75%); }
+        #th-floor { left: 12%; width: 76%; top: 81%; height: 17%; background: radial-gradient(closest-side, #ffb45a77, #0000); }
+        .th-canvas { left: 20%; width: 60%; top: 81%; height: 17%; mix-blend-mode: screen; pointer-events: none; }
+        .th-b { left: 34.17%; width: 31.8%; top: 6%; aspect-ratio: 267 / 644; --u: url(/images/thinol-bottle.png); }
+        .th-b img { width: 100%; height: 100%; object-fit: contain; display: block; filter: brightness(1.06) contrast(1.06) drop-shadow(-3px 0 4px #ffb45acc) drop-shadow(3px 0 5px #4fd8cc88); }
+        .th-in { position: absolute; inset: 0; -webkit-mask: var(--u) center/100% 100% no-repeat; mask: var(--u) center/100% 100% no-repeat; mix-blend-mode: screen; pointer-events: none; }
+        .th-liq { background: radial-gradient(ellipse 48% 17% at 50% 31%, #ffc266, #0000); }
+        .th-sw { background: linear-gradient(105deg, #0000 42%, #fff8 50%, #0000 58%) 150% 0/300% 100% no-repeat; animation: th-sw 5s ease-in-out infinite; }
+        @keyframes th-sw { 0% { background-position: 100% 0; } 40%, 100% { background-position: 0 0; } }
+        @media (prefers-reduced-motion: reduce) { .th-sw { animation: none !important; } }
+        .th-stage svg { inset: 0; width: 100%; height: 100%; display: block; overflow: visible; pointer-events: none; }
+        .th-stage svg .th-co { pointer-events: auto; }
         .th-ring { stroke-dasharray: 1; stroke-dashoffset: 1; animation: th-draw 1.6s ease .2s forwards; }
         .th-spin { transform-origin: 380px 360px; animation: th-spin 40s linear infinite; }
         @keyframes th-spin { to { transform: rotate(360deg); } }
@@ -163,11 +218,31 @@ export default function ThinolShowcase() {
             Featuring <strong style={{ color: '#4ade80' }}>THINOL GREEN™ (900 ml)</strong>,{' '}
             <strong style={{ color: '#fdd835' }}>THIN-OL® ICM+</strong>, and <strong style={{ color: '#fff' }}>MTO</strong>.
           </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 22, alignItems: 'center' }}>
+          <div
+            style={{
+              marginTop: 18,
+              padding: '11px 16px',
+              borderRadius: 12,
+              background: `${accent}18`,
+              backdropFilter: 'blur(12px)',
+              WebkitBackdropFilter: 'blur(12px)',
+              border: `1px solid ${accent}66`,
+              boxShadow: `0 8px 28px ${accent}22`,
+              color: '#f4f5fb',
+              fontSize: '0.9rem',
+              fontWeight: 600,
+              lineHeight: 1.45,
+              maxWidth: 500,
+              transition: 'border-color 0.8s ease, background-color 0.8s ease, box-shadow 0.8s ease',
+            }}
+          >
+            <strong style={{ color: accent, transition: 'color 0.8s ease' }}>Partner with INVENTO:</strong> Become a THINOL Dealer at just ₹25,000 &amp; Area Distributor at ₹1 Lakh.
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 18, alignItems: 'center' }}>
             <Link className="th-cta" style={{ marginTop: 0 }} to="/products?cat=thinners">
-              Explore THIN-OL <ArrowRight size={18} />
+              Explore Products <ArrowRight size={18} />
             </Link>
-            <a
+            <Link
               className="th-cta"
               style={{
                 marginTop: 0,
@@ -175,99 +250,28 @@ export default function ThinolShowcase() {
                 color: '#fff',
                 borderColor: 'rgba(255,255,255,0.28)',
               }}
-              href={waLink('Hello INVENTO, I would like to enquire about THIN-OL (Volume Additor / THIN-OL GREEN).')}
-              target="_blank"
-              rel="noreferrer"
+              to="/contact"
             >
-              <MessageCircle size={18} /> Enquire on WhatsApp
-            </a>
+              Partner with INVENTO
+            </Link>
           </div>
         </div>
         <div className="th-stage">
+          <div id="th-glow" className="th-fx" />
+          <div id="th-floor" className="th-fx" />
+          <canvas ref={canvasRef} className="th-fx th-canvas" width={228} height={68} />
+          <div className="th-b">
+            <img src="/images/thinol-bottle.png" alt="THIN-OL volume additor bottle, 1 litre" />
+            <div className="th-in th-liq" />
+            <div className="th-in th-sw" />
+          </div>
           <svg
             ref={scRef}
             viewBox="0 0 760 700"
             role="img"
-            aria-label="THIN-OL volume additor bottle, 1 litre, with callouts for ICM+ formula, gloss enhancer, volume additor and no flash point"
+            aria-label="THIN-OL volume additor bottle, 1 litre, with callouts for no bad smell, no irritation, no thinner mix and 99.9% pure MTO"
           >
-            <defs>
-              <linearGradient id="th-beam" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#fff" stopOpacity=".22" />
-                <stop offset="1" stopColor="#9fd8ff" stopOpacity="0" />
-              </linearGradient>
-              <radialGradient id="th-glw">
-                <stop offset="0" stopColor="#4cc3ff" stopOpacity=".38" />
-                <stop offset=".7" stopColor="#1b6fd0" stopOpacity=".12" />
-                <stop offset="1" stopColor="#1b6fd0" stopOpacity="0" />
-              </radialGradient>
-              <radialGradient id="th-flr">
-                <stop offset="0" stopColor="#9fd8ff" stopOpacity=".35" />
-                <stop offset="1" stopColor="#9fd8ff" stopOpacity="0" />
-              </radialGradient>
-              <linearGradient id="th-rbw" x1="0" x2="1">
-                <stop offset="0" stopColor="#ff3d4f" />
-                <stop offset=".2" stopColor="#ff9b1a" />
-                <stop offset=".4" stopColor="#fdd835" />
-                <stop offset=".6" stopColor="#35c46a" />
-                <stop offset=".8" stopColor="#3d7bff" />
-                <stop offset="1" stopColor="#a54dff" />
-              </linearGradient>
-              <linearGradient id="th-pet" x1="0" x2="1">
-                <stop offset="0" stopColor="#fff" stopOpacity=".5" />
-                <stop offset=".14" stopColor="#fff" stopOpacity=".06" />
-                <stop offset=".82" stopColor="#fff" stopOpacity=".1" />
-                <stop offset="1" stopColor="#fff" stopOpacity=".55" />
-              </linearGradient>
-              <linearGradient id="th-cu" x1="0" x2="1">
-                <stop offset="0" stopColor="#8a4a1e" />
-                <stop offset=".5" stopColor="#f0a35e" />
-                <stop offset="1" stopColor="#c97b3a" />
-              </linearGradient>
-              <linearGradient id="th-tl" x1="0" x2="1">
-                <stop offset="0" stopColor="#0c4852" />
-                <stop offset=".55" stopColor="#14b8c8" />
-                <stop offset="1" stopColor="#0c6a78" />
-              </linearGradient>
-              <linearGradient id="th-cap" x1="0" x2="1">
-                <stop offset="0" stopColor="#15151a" />
-                <stop offset=".3" stopColor="#4a4a55" />
-                <stop offset=".6" stopColor="#141418" />
-                <stop offset="1" stopColor="#050508" />
-              </linearGradient>
-              <radialGradient id="th-gla">
-                <stop offset="0" stopColor="#fff" stopOpacity=".55" />
-                <stop offset="1" stopColor="#fff" stopOpacity="0" />
-              </radialGradient>
-              <pattern id="th-bc" width="4" height="10" patternUnits="userSpaceOnUse">
-                <rect width="2" height="10" fill="#fff" />
-                <rect x="2.5" width=".9" height="10" fill="#fff" />
-              </pattern>
-              <linearGradient id="th-rfg" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#fff" stopOpacity=".6" />
-                <stop offset="1" stopColor="#fff" stopOpacity="0" />
-              </linearGradient>
-              <mask id="th-rfm" maskUnits="userSpaceOnUse" x="0" y="600" width="760" height="100">
-                <rect x="0" y="600" width="760" height="100" fill="url(#th-rfg)" />
-              </mask>
-              <filter id="th-bl">
-                <feGaussianBlur stdDeviation="8" />
-              </filter>
-              <clipPath id="th-bcl">
-                <path d="M80 56L80 78C80 112 14 132 14 206L14 514Q14 540 40 540L180 540Q206 540 206 514L206 206C206 132 140 112 140 78L140 56Z" />
-              </clipPath>
-              <g id="th-bot">
-                <image
-                  href="/images/thinol-bottle.png"
-                  x="-32"
-                  y="-25"
-                  width="284"
-                  height="600"
-                  preserveAspectRatio="xMidYMid meet"
-                />
-              </g>
-            </defs>
-            <path d="M350 0H410L590 610H170Z" fill="url(#th-beam)" filter="url(#th-bl)" />
-            <circle cx="380" cy="340" r="260" fill="url(#th-glw)" opacity="1" />
+            <defs />
             <g id="th-sp">
               {sparkles.map((s, i) => (
                 <circle
@@ -281,14 +285,6 @@ export default function ThinolShowcase() {
                 />
               ))}
             </g>
-            <ellipse cx="380" cy="603" rx="250" ry="34" fill="url(#th-flr)" />
-            <ellipse cx="380" cy="602" rx="214" ry="26" fill="#0a1236" stroke="url(#th-rbw)" strokeWidth="1.8" />
-            <g mask="url(#th-rfm)" opacity=".42">
-              <g transform="translate(0 1200) scale(1 -1)">
-                <use id="th-u2" href="#th-bot" />
-              </g>
-            </g>
-            <use id="th-u1" href="#th-bot" style={{ filter: 'drop-shadow(0 28px 34px rgba(0, 0, 0, 0.55))' }} />
             <g className="th-co" style={{ '--i': 0 } as React.CSSProperties}>
               <path className="th-ld" pathLength="1" style={{ '--i': 0 } as React.CSSProperties} d="M196 126C262 126 290 196 336 214" />
               <circle className="th-dot" cx="336" cy="214" r="5" />
