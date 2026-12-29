@@ -218,7 +218,10 @@ export default function ThinolShowcase() {
             Featuring <strong style={{ color: '#4ade80' }}>THINOL GREEN™ (900 ml)</strong>,{' '}
             <strong style={{ color: '#fdd835' }}>THIN-OL® ICM+</strong>, and <strong style={{ color: '#fff' }}>MTO</strong>.
           </p>
-          <div
+          <a
+            href={waLink('Hi INVENTO, I am interested in becoming a THINOL Dealer (₹25,000) / Area Distributor (₹1 Lakh).')}
+            target="_blank"
+            rel="noopener noreferrer"
             style={{
               marginTop: 18,
               padding: '11px 16px',
@@ -232,12 +235,38 @@ export default function ThinolShowcase() {
               fontSize: '0.9rem',
               fontWeight: 600,
               lineHeight: 1.45,
-              maxWidth: 500,
-              transition: 'border-color 0.8s ease, background-color 0.8s ease, box-shadow 0.8s ease',
+              maxWidth: 520,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 12,
+              textDecoration: 'none',
+              cursor: 'pointer',
+              transition: 'border-color 0.8s ease, background-color 0.8s ease, box-shadow 0.8s ease, transform 0.2s ease',
             }}
           >
-            <strong style={{ color: accent, transition: 'color 0.8s ease' }}>Partner with INVENTO:</strong> Become a THINOL Dealer at just ₹25,000 &amp; Area Distributor at ₹1 Lakh.
-          </div>
+            <span>
+              <strong style={{ color: accent, transition: 'color 0.8s ease' }}>Partner with INVENTO:</strong> Become a THINOL Dealer at just ₹25,000 &amp; Area Distributor at ₹1 Lakh.
+            </span>
+            <span
+              style={{
+                flexShrink: 0,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                padding: '6px 12px',
+                borderRadius: 99,
+                background: accent,
+                color: '#050a22',
+                fontSize: '0.78rem',
+                fontWeight: 800,
+                whiteSpace: 'nowrap',
+                transition: 'background-color 0.8s ease',
+              }}
+            >
+              <MessageCircle size={14} /> Contact Now
+            </span>
+          </a>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 18, alignItems: 'center' }}>
             <Link className="th-cta" style={{ marginTop: 0 }} to="/products?cat=thinners">
               Explore Products <ArrowRight size={18} />
