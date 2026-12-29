@@ -55,6 +55,7 @@ export default function ProductUniverse() {
           border: 1px dashed rgba(255, 255, 255, 0.16);
           box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.02);
           animation: puSpin var(--dur, 24s) linear infinite;
+          will-change: transform;
           pointer-events: none;
         }
         .pu-sun-wrap:hover .pu-orbit { animation-play-state: paused; }

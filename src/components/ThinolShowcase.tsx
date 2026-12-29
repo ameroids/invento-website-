@@ -28,7 +28,15 @@ export default function ThinolShowcase() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const d = ctx.createImageData(228, 68)
     let raf = 0
+    let visible = true
+    let last = 0
     const draw = (now: number) => {
+      if (!visible) return
+      if (now - last < 33) {
+        if (!reduce) raf = requestAnimationFrame(draw)
+        return
+      }
+      last = now
       const k = (reduce ? 0 : now) / 1400
       for (let y = 0; y < 68; y++) {
         for (let x = 0; x < 228; x++) {
@@ -47,8 +55,22 @@ export default function ThinolShowcase() {
       ctx.putImageData(d, 0, 0)
       if (!reduce) raf = requestAnimationFrame(draw)
     }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting
+        if (visible && !reduce) {
+          cancelAnimationFrame(raf)
+          raf = requestAnimationFrame(draw)
+        }
+      },
+      { threshold: 0.05 },
+    )
+    io.observe(cv)
     raf = requestAnimationFrame(draw)
-    return () => cancelAnimationFrame(raf)
+    return () => {
+      io.disconnect()
+      cancelAnimationFrame(raf)
+    }
   }, [])
 
   useEffect(() => {
@@ -205,6 +227,12 @@ export default function ThinolShowcase() {
         .th-strip i { font-style: normal; color: rgba(255,255,255,.22); margin-right: 28px; font-weight: 400; }
         @keyframes th-slide { to { transform: translateX(-50%); } }
         @media (max-width: 900px) { .th-hero { grid-template-columns: 1fr; padding-top: 48px; } .th-stage { order: 2; } }
+        @media (max-width: 600px) {
+          .th-partner-banner { flex-direction: column; align-items: stretch !important; padding: 14px 16px !important; }
+          .th-partner-banner > span:last-child { align-self: flex-start; }
+          .th-cta-row { flex-direction: column; align-items: stretch !important; }
+          .th-cta-row .th-cta { justify-content: center; width: 100%; }
+        }
         @media (prefers-reduced-motion: reduce) { .th-ring, .th-ld, .th-co { animation: none; stroke-dashoffset: 0; opacity: 1; } .th-spin, .th-strip div, .th-tw, .th-bub, .th-ping { animation: none; } }
       `}</style>
       <div className="th-hero">
@@ -219,6 +247,7 @@ export default function ThinolShowcase() {
             <strong style={{ color: '#fdd835' }}>THIN-OL® ICM+</strong>, and <strong style={{ color: '#fff' }}>MTO</strong>.
           </p>
           <a
+            className="th-partner-banner"
             href={waLink('Hi INVENTO, I am interested in becoming a THINOL Dealer (₹25,000) / Area Distributor (₹1 Lakh).')}
             target="_blank"
             rel="noopener noreferrer"
@@ -267,7 +296,7 @@ export default function ThinolShowcase() {
               <MessageCircle size={14} /> Contact Now
             </span>
           </a>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 18, alignItems: 'center' }}>
+          <div className="th-cta-row" style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 18, alignItems: 'center' }}>
             <Link className="th-cta" style={{ marginTop: 0 }} to="/products?cat=thinners">
               Explore Products <ArrowRight size={18} />
             </Link>

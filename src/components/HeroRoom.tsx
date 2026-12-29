@@ -58,7 +58,16 @@ export default function HeroRoom() {
             Complete coating solutions engineered for <strong>5 core industrial &amp; architectural sectors</strong>.
           </p>
           <div className="row">
-            <Link to="/products" className="btn spectrum">
+            <Link
+              to="/products"
+              className="btn"
+              style={{
+                background: '#e0b422',
+                color: '#050a22',
+                borderColor: '#e0b422',
+                boxShadow: '0 6px 20px rgba(224, 180, 34, 0.25)',
+              }}
+            >
               Explore Products <ArrowRight size={16} />
             </Link>
             <Link to="/contact" className="btn ghost" style={{ background: 'rgba(255,255,255,0.12)', color: '#fff', borderColor: 'rgba(255,255,255,0.32)' }}>
