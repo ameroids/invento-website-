@@ -25,25 +25,42 @@ export default function ProductUniverse() {
     >
       <style>{`
         .pu-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 36px; align-items: center; }
-        .pu-sun-wrap { position: relative; height: 340px; display: flex; align-items: center; justify-content: center; }
+        .pu-sun-wrap { position: relative; height: 440px; display: flex; align-items: center; justify-content: center; }
         .pu-sun {
           position: relative; z-index: 3;
-          width: 112px; height: 112px; border-radius: 50%;
-          background: radial-gradient(circle at 35% 35%, #fff59d, #fdd835 35%, #fb8c00 75%, #e65100 100%);
-          box-shadow: 0 0 50px rgba(253, 216, 53, 0.55), 0 0 100px rgba(251, 140, 0, 0.35);
+          width: 152px; height: 152px; border-radius: 50%;
+          background: radial-gradient(circle at 32% 30%, #fffde7 0%, #fff59d 18%, #fdd835 42%, #fb8c00 78%, #e65100 100%);
+          box-shadow:
+            0 0 35px rgba(255, 235, 59, 0.75),
+            0 0 80px rgba(253, 216, 53, 0.5),
+            0 0 140px rgba(251, 140, 0, 0.35),
+            inset -10px -10px 24px rgba(191, 54, 12, 0.45),
+            inset 6px 6px 18px rgba(255, 255, 255, 0.65);
           display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
           color: #071126; animation: puPulse 4s ease-in-out infinite;
         }
+        .pu-sun::before {
+          content: ""; position: absolute; inset: -18px; border-radius: 50%; z-index: -1;
+          background: conic-gradient(from 0deg, transparent 0%, rgba(253,216,53,0.28) 12%, transparent 25%, rgba(255,167,38,0.22) 45%, transparent 60%, rgba(253,216,53,0.28) 80%, transparent 100%);
+          filter: blur(8px);
+          animation: puSpin 18s linear infinite;
+        }
+        .pu-sun::after {
+          content: ""; position: absolute; inset: -34px; border-radius: 50%; z-index: -2;
+          background: radial-gradient(circle, rgba(253, 216, 53, 0.25) 0%, rgba(251, 140, 0, 0.08) 55%, transparent 75%);
+          animation: puPulse 4s ease-in-out infinite reverse;
+        }
         .pu-orbit {
           position: absolute; border-radius: 50%;
-          border: 1px dashed rgba(255, 255, 255, 0.14);
+          border: 1px dashed rgba(255, 255, 255, 0.16);
+          box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.02);
           animation: puSpin var(--dur, 24s) linear infinite;
           pointer-events: none;
         }
         .pu-sun-wrap:hover .pu-orbit { animation-play-state: paused; }
         .pu-orbit-planet {
-          position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
-          width: 22px; height: 22px; border-radius: 50%;
+          position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+          width: 26px; height: 26px; border-radius: 50%;
           pointer-events: auto; cursor: pointer;
           box-shadow: inset -4px -4px 8px rgba(0,0,0,0.35), inset 3px 3px 6px rgba(255,255,255,0.4);
           transition: transform 0.2s ease;
@@ -80,7 +97,8 @@ export default function ProductUniverse() {
         @keyframes puSpin { to { transform: rotate(360deg); } }
         @media (max-width: 860px) {
           .pu-grid { grid-template-columns: 1fr; }
-          .pu-sun { width: 96px; height: 96px; }
+          .pu-sun-wrap { height: 380px; }
+          .pu-sun { width: 124px; height: 124px; }
           .pu-orbit-ring { width: 230px; height: 230px; }
         }
         @media (max-width: 540px) {
@@ -94,7 +112,7 @@ export default function ProductUniverse() {
           {/* Left: INVENTO Sun with Orbiting Category Planets */}
           <div className="pu-sun-wrap">
             {categories.map((c, idx) => {
-              const size = 166 + idx * 24
+              const size = 216 + idx * 32
               const dur = 16 + idx * 5
               const theme = PLANET_COLORS[c.id] ?? { bg: '#4fc3f7', glow: 'rgba(79,195,247,0.45)' }
               return (
@@ -118,14 +136,14 @@ export default function ProductUniverse() {
                 </div>
               )
             })}
-            <div className="pu-sun" style={{ padding: '0 8px' }}>
-              <span style={{ fontSize: '0.5rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+            <div className="pu-sun" style={{ padding: '0 10px' }}>
+              <span style={{ fontSize: '0.62rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
                 {SITE.maker}
               </span>
-              <strong style={{ fontSize: '1.2rem', lineHeight: 1.05, fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
+              <strong style={{ fontSize: '1.55rem', lineHeight: 1.05, fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
                 INVENTO
               </strong>
-              <span style={{ fontSize: '0.58rem', fontWeight: 600, marginTop: 2 }}>Universe</span>
+              <span style={{ fontSize: '0.72rem', fontWeight: 600, marginTop: 2 }}>Universe</span>
             </div>
           </div>
 
