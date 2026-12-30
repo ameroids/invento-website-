@@ -11,6 +11,8 @@ const nav: [string, string][] = [
   ['/about', 'About'],
   ['/products', 'Products'],
   ['/manufacturing', 'Manufacturing'],
+  ['/knowledge-center', 'Knowledge Center'],
+  ['/distribution-network', 'Distribution Network'],
   ['/contact', 'Contact'],
 ]
 

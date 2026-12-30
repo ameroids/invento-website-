@@ -13,6 +13,7 @@ declare global {
 }
 import { Link } from 'react-router-dom'
 import AboutHeroCanvas from '../components/AboutHeroCanvas'
+import DiscoveringLiquids from '../components/DiscoveringLiquids'
 import { ShieldCheck, Sparkles, Users, Factory, ArrowRight } from 'lucide-react'
 import { SITE } from '../data/categories'
 import { Customer } from '../data/products'
@@ -48,33 +49,33 @@ export const About = () => {
     { n: '04', title: 'Operational discipline', color: '#1e88e5', desc: 'Process-led manufacturing, from raw material to the finished can.' },
   ]
   const founders = [
-    { name: 'Founder Name', role: 'Founder & Managing Director', img: '/images/founder-1.jpg', color: '#e53935', rot: '-2deg' },
+    { name: 'Sumit Khandelwal', role: 'Founder & Managing Director', img: '/images/founder-1.jpg', color: '#e53935', rot: '-2deg' },
   ]
   return (
     <>
       <div ref={heroWrapRef} className="ab-hero-scroll">
         <section className="ab-hero">
-        <div className="ab-blob b1" /><div className="ab-blob b2" /><div className="ab-blob b3" />
-        <div className="wrap ab-hero-grid" style={{ position: 'relative' }}>
-          <div>
-            <h1 className="ab-h1">
-              <small>About</small>
-              <span className="ab-paint">INVENTO<b>INVENTO</b></span>
-            </h1>
-            <p className="lead" style={{ color: '#cbd5e1', maxWidth: 640 }}>
-              <strong style={{ color: '#fb8c00' }}>INVENTO Coats</strong> is a paints and coating solutions brand manufactured by {SITE.maker}, Amravati. We focus on quality, innovation, reliability and operational discipline.
-            </p>
+          <div className="ab-blob b1" /><div className="ab-blob b2" /><div className="ab-blob b3" />
+          <div className="wrap ab-hero-grid" style={{ position: 'relative' }}>
+            <div>
+              <h1 className="ab-h1">
+                <small>About</small>
+                <span className="ab-paint">INVENTO<b>INVENTO</b></span>
+              </h1>
+              <p className="lead" style={{ color: '#cbd5e1', maxWidth: 640 }}>
+                <strong style={{ color: '#fb8c00' }}>INVENTO Coats</strong> is a paints and coating solutions brand manufactured by {SITE.maker}, Amravati. We focus on quality, innovation, reliability and operational discipline.
+              </p>
+            </div>
+            <div className="ab-hero-art">
+              <AboutHeroCanvas progress={heroProgress} />
+            </div>
           </div>
-          <div className="ab-hero-art">
-            <AboutHeroCanvas progress={heroProgress} />
+          <div className="hero2-wave" aria-hidden="true">
+            <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+              <path fill="#f4f7fb" d="M0 44C120 8 240 0 360 16c140 20 190 54 340 54s220-44 360-55c130-9 250 12 380 36v29H0z" />
+            </svg>
           </div>
-        </div>
-        <div className="hero2-wave" aria-hidden="true">
-          <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
-            <path fill="#f4f7fb" d="M0 44C120 8 240 0 360 16c140 20 190 54 340 54s220-44 360-55c130-9 250 12 380 36v29H0z" />
-          </svg>
-        </div>
-      </section>
+        </section>
       </div>
 
       <section className="wrap sec">
@@ -311,16 +312,40 @@ export const Manufacturing = () => {
     <>
       <section className="ab-hero">
         <div className="ab-blob b1" /><div className="ab-blob b2" /><div className="ab-blob b3" />
-        <div className="wrap" style={{ position: 'relative' }}>
-          <span className="tag" style={{ color: '#fb8c00' }}>Manufacturing</span>
-          <h1 className="ct-h1">
-            PRECISION IN
-            <br />
-            <em>EVERY PROCESS.</em>
-          </h1>
-          <p className="lead" style={{ color: '#cbd5e1', maxWidth: 600 }}>
-            We aim for process discipline, consistent products and continuous improvement, with customer satisfaction as the measure.
-          </p>
+        <div
+          className="wrap"
+          style={{
+            position: 'relative',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+            alignItems: 'center',
+            gap: 32,
+          }}
+        >
+          <div>
+            <span className="tag" style={{ color: '#fb8c00' }}>Manufacturing</span>
+            <h1 className="ct-h1">
+              PRECISION IN
+              <br />
+              <em>EVERY PROCESS.</em>
+            </h1>
+            <p className="lead" style={{ color: '#cbd5e1', maxWidth: 600 }}>
+              We aim for process discipline, consistent products and continuous improvement, with customer satisfaction as the measure.
+            </p>
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'center' }}>
+            <tin-fill
+              src="/tin.webp"
+              track="#mfg-process"
+              style={{
+                display: 'block',
+                width: '100%',
+                maxWidth: 300,
+                minHeight: 300,
+                filter: 'drop-shadow(0 20px 45px rgba(251, 140, 0, 0.28))',
+              }}
+            />
+          </div>
         </div>
         <div className="hero2-wave" aria-hidden="true">
           <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
@@ -662,6 +687,8 @@ export function Contact() {
           </form>
         </div>
       </section>
+
+      <DiscoveringLiquids />
     </>
   )
 }
