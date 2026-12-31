@@ -555,14 +555,16 @@ small {
 .card-img-wrap {
   overflow: hidden;
   position: relative;
-  background: #e8eef7;
+  background: #ffffff;
 }
 
 .pimg {
   width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 10px;
   display: block;
+  background: #ffffff;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 

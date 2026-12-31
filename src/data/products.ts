@@ -53,7 +53,11 @@ export const products: Product[] = [
     productCode: 'THIN-OL-ICM+',
     description:
       "India's next-generation paint thinning technology. Pro-Line Series with Gloss Enhancer™ for superior paint flow, richer gloss finish, fast drying support, and low-odour white aromatic formula.",
-    image: '/images/thinol-bottle.png',
+    image: '/images/products/thin-ol-icm-plus-white.jpg',
+    gallery: [
+      '/images/products/thin-ol-icm-plus-white.jpg',
+      '/images/products/thinol-green-white.jpg',
+    ],
     packSizes: ['100 ml', '200 ml', '500 ml', '1 Litre', '5 Litre', '10 Litre', '20 Litre'],
     featured: true,
     verified: true,
@@ -76,36 +80,6 @@ export const products: Product[] = [
     },
   },
   {
-    id: 'thinol-green',
-    name: 'THINOL GREEN™',
-    slug: 'thinol-green',
-    category: 'thinners',
-    type: 'Eco-Smart Paint Thinner',
-    productCode: 'THINOL-GREEN-900',
-    description:
-      'The revolutionary 100% Indian-developed paint thinning technology. Engineered for cleaner process, smarter performance, and higher efficiency with low odour and fast, streak-free drying.',
-    image: '/images/thinol-bottle.png',
-    packSizes: ['900 ml', '1 Litre', '5 Litre', '20 Litre'],
-    featured: true,
-    verified: true,
-    applications: [
-      'Eco-smart dilution for decorative enamels and primers',
-      'Interior & exterior professional painting where low odour is preferred',
-      'Fast-drying viscosity control',
-    ],
-    usage: 'Add gradually to paint while stirring until desired application viscosity is achieved.',
-    compatibleSurfaces: ['Wood', 'Metal', 'Primed Masonry'],
-    safetyInfo: 'Low VOC, cleaner process formulation. Store in a cool, dry place away from direct sunlight.',
-    tdsAvailable: true,
-    sdsAvailable: true,
-    specifications: {
-      'Hero Pack': '900 ml',
-      Origin: '100% Developed in India',
-      Performance: 'Cleaner Process & Smarter Efficiency',
-      Odour: 'Low Odour',
-    },
-  },
-  {
     id: 'mto-thinner',
     name: 'MTO Thinner (Mineral Turpentine Oil)',
     slug: 'mto-thinner',
@@ -114,7 +88,7 @@ export const products: Product[] = [
     productCode: 'MTO-IND',
     description:
       'Industrial-grade Mineral Turpentine Oil formulated for heavy-duty enamel dilution, brush and tool cleaning, and surface degreasing.',
-    image: '/images/thinners.jpg',
+    image: '/images/products/mto-thinner-white.jpg',
     packSizes: ['1 Litre', '5 Litre', '20 Litre'],
     featured: true,
     verified: true,
@@ -143,7 +117,7 @@ export const products: Product[] = [
     productCode: 'A1-2000',
     description:
       'The Original High Gloss Melamine Thinner. Excellent cleaner and thinner for all industrial, automotive, and decorative paints with low residue and fast drying.',
-    image: '/images/thinners.jpg',
+    image: '/images/products/maroti-a1-2000-white.jpg',
     packSizes: ['500 ml', '1 Litre', '5 Litre', '20 Litre'],
     featured: true,
     verified: true,
@@ -173,7 +147,7 @@ export const products: Product[] = [
     productCode: 'SK-800',
     description:
       'Most affordable multipurpose thinner offering fast drying, good solvency, smooth application, and reliable performance for industrial and decorative paints.',
-    image: '/images/thinners.jpg',
+    image: '/images/products/maroti-sk-800-white.jpg',
     packSizes: ['1 Litre', '5 Litre', '20 Litre'],
     verified: true,
     applications: [
@@ -200,7 +174,7 @@ export const products: Product[] = [
     productCode: 'SHINE-OL-NC',
     description:
       'Superior Finish. Superior Flow. High-solvency Nitrocellulose (NC) thinner engineered for fast drying, smoother flow, and consistent surface finish.',
-    image: '/images/thinners.jpg',
+    image: '/images/products/shine-ol-nc-thinner-white.jpg',
     packSizes: ['200 ml', '450 ml', '900 ml', '4.5 Litre', '18 Litre'],
     verified: true,
     applications: [
@@ -229,7 +203,7 @@ export const products: Product[] = [
     productCode: 'TARA-SHINE',
     description:
       'Mother Touch Hi-Gloss Luxury Emulsion designed for homes that deserve luxury. Delivers a rich smooth hi-gloss finish, superior gloss retention, excellent washability, and low-odour eco-friendly protection.',
-    image: '/images/paints.jpg',
+    image: '/images/products/tara-shine-luxury-emulsion.jpeg',
     variants: ['Signal Red', 'Terracotta', 'Sunrise Yellow', 'Rich Black', 'Sunrise'],
     packSizes: ['1 Litre', '4 Litre', '10 Litre', '20 Litre'],
     featured: true,
@@ -259,7 +233,7 @@ export const products: Product[] = [
     productCode: 'APPLE-EXT',
     description:
       'Premium acrylic exterior emulsion offering excellent coverage, water-based ease of application, long-lasting colours, and best value for money.',
-    image: '/images/paints.jpg',
+    image: '/images/products/apple-exterior-emulsion-white.jpg',
     packSizes: ['1 Litre', '4 Litre', '10 Litre', '20 Litre'],
     verified: true,
     applications: [
@@ -359,7 +333,7 @@ export const products: Product[] = [
     productCode: '24K-GOLD',
     description:
       'Premium decorative finish with rich metallic gold appearance, no blackening guarantee, and 7 years exterior warranty.',
-    image: '/images/paints.jpg',
+    image: '/images/products/apple-24-carat-gold-paint.jpeg',
     packSizes: ['25 ml', '50 ml', '100 ml', '200 ml', '500 ml', '1 Litre'],
     verified: true,
     applications: [
@@ -386,7 +360,7 @@ export const products: Product[] = [
     productCode: 'SILVERO-2K',
     description:
       '2-Pack System (Silver Paste + Special Varnish) with high aluminium content. Provides a brilliant metallic finish, heat & weather resistance, and long-lasting shine.',
-    image: '/images/paints.jpg',
+    image: '/images/products/apple-silvero-aluminium.jpeg',
     packSizes: ['50 ml', '100 ml', '200 ml', '500 ml', '1 Litre', '4 Litre', '20 Litre'],
     verified: true,
     applications: [
@@ -441,7 +415,7 @@ export const products: Product[] = [
     productCode: 'IGNITE-DIST',
     description:
       'Economical acrylic distemper offering smooth finish, high coverage, and bright long-lasting shades for interior walls.',
-    image: '/images/paints.jpg',
+    image: '/images/products/apple-ignite-distemper.png',
     variants: ['Moti', 'Toran', 'Mayuri', 'Jaipuri', 'Badami', 'Asmani', 'Ivory', 'Pista', 'Vasant Red', 'Aquamarine'],
     packSizes: ['1 kg', '2 kg', '5 kg', '10 kg', '20 kg'],
     verified: true,
@@ -471,7 +445,7 @@ export const products: Product[] = [
     productCode: 'APPLE-ACP',
     description:
       'Exterior & Interior water-based acrylic wall primer. Provides superior adhesion, excellent coverage, smooth surface finish, and long-lasting protection.',
-    image: '/images/primers.jpg',
+    image: '/images/products/apple-acrylic-cement-primer.jpeg',
     packSizes: ['1 Litre', '4 Litre', '10 Litre', '20 Litre'],
     featured: true,
     verified: true,
@@ -499,7 +473,7 @@ export const products: Product[] = [
     productCode: 'APPLE-2020',
     description:
       'Economy exterior/interior primer ideal for bulk projects & budget housing. Direct tintable—use strainers for shades.',
-    image: '/images/primers.jpg',
+    image: '/images/products/apple-2020-primer.jpeg',
     packSizes: ['1 Litre', '4 Litre', '10 Litre', '20 Litre'],
     verified: true,
     applications: ['Bulk housing projects', 'Budget interior and exterior wall priming'],
@@ -521,7 +495,7 @@ export const products: Product[] = [
     type: 'Economy Wall Primer',
     productCode: 'IGNITE-WP',
     description: 'Economy wall primer ("The Shiny Coat") ideal for bulk projects & budget housing. White coat.',
-    image: '/images/primers.jpg',
+    image: '/images/products/apple-ignite-wall-primer.jpeg',
     packSizes: ['1 Litre', '4 Litre', '10 Litre', '20 Litre'],
     verified: true,
     applications: ['Bulk residential and commercial priming', 'Interior & exterior masonry'],
@@ -543,7 +517,7 @@ export const products: Product[] = [
     type: 'Economy Wall Primer',
     productCode: 'DELIGHT-WP',
     description: 'Economy white coat wall primer ideal for bulk projects and budget housing.',
-    image: '/images/primers.jpg',
+    image: '/images/products/apple-delight-wall-primer.jpeg',
     packSizes: ['1 Litre', '4 Litre', '10 Litre', '20 Litre'],
     verified: true,
     applications: ['Bulk housing projects', 'Economical wall preparation'],
@@ -639,7 +613,7 @@ export const products: Product[] = [
     productCode: 'IGNITE-PUTTY',
     description:
       'The Creamy Coat Polymer Based Putty. Delivers superior whiteness, fine finish, excellent coverage, strong bonding, easy sanding, and crack resistance.',
-    image: '/images/primers.jpg',
+    image: '/images/products/apple-ignite-wall-putty.jpeg',
     packSizes: ['40 kg'],
     featured: true,
     verified: true,
@@ -760,7 +734,7 @@ export const products: Product[] = [
     productCode: 'MELAMINE-GM',
     description:
       'Premium protection with an elegant finish. A durable melamine coating delivering excellent hardness, scratch resistance, chemical resistance, and smooth professional finish.',
-    image: '/images/apple-infinity-tin.jpg',
+    image: '/images/products/apple-infinity-melamine.jpeg',
     variants: ['Glossy', 'Matt'],
     packSizes: ['1 Litre'],
     verified: true,
@@ -786,7 +760,7 @@ export const products: Product[] = [
     productCode: 'DAMPTITE-5Y',
     description:
       'Elastomeric waterproofing compound with Nano Fibre Technology. Delivers high crack-bridging performance, strong adhesion on concrete & plaster, UV & weather resistance, and 5-year waterproof protection.',
-    image: '/images/protection.jpg',
+    image: '/images/products/apple-damptite.jpeg',
     packSizes: ['1 Litre', '4 Litre', '10 Litre', '20 Litre'],
     featured: true,
     verified: true,
@@ -838,7 +812,7 @@ export const products: Product[] = [
     productCode: 'STRIPP-NOW',
     description:
       'Industrial-grade fast-acting paint remover (15 Second Challenge) to strip old coatings, polish, and lacquer from metal, wood, or walls without disturbing the base surface.',
-    image: '/images/adhesives.jpg',
+    image: '/images/products/stripp-now-paint-remover.jpeg',
     packSizes: ['500 ml', '1 Litre', '5 Litre'],
     featured: true,
     verified: true,

@@ -158,29 +158,6 @@ export const About = () => {
       </section>
 
       <section className="wrap sec" style={{ paddingTop: 10 }}>
-        <span className="tag">Our Product Basket</span>
-        <h2>Complete Coatings &amp; Thinning Range.</h2>
-        <p className="lead" style={{ maxWidth: 660 }}>
-          From next-generation thinners and architectural emulsions to wood finishes, primers, and waterproofing—engineered under one roof at {SITE.maker}.
-        </p>
-        <div
-          style={{
-            marginTop: 20,
-            marginBottom: 42,
-            borderRadius: 22,
-            overflow: 'hidden',
-            background: '#ffffff',
-            border: '1px solid rgba(12, 29, 66, 0.1)',
-            boxShadow: '0 14px 36px rgba(12, 29, 66, 0.08)',
-          }}
-        >
-          <img
-            src="/images/product-basket.jpg"
-            alt="INVENTO Coats Complete Product Basket"
-            style={{ width: '100%', maxHeight: 420, objectFit: 'cover', display: 'block' }}
-          />
-        </div>
-
         <span className="tag">2002 – 2027 · Our Journey</span>
         <h2>25 Years of GOPI INDUSTRIES — Milestones Achieved.</h2>
         <p className="lead" style={{ maxWidth: 680 }}>
@@ -312,40 +289,16 @@ export const Manufacturing = () => {
     <>
       <section className="ab-hero">
         <div className="ab-blob b1" /><div className="ab-blob b2" /><div className="ab-blob b3" />
-        <div
-          className="wrap"
-          style={{
-            position: 'relative',
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            alignItems: 'center',
-            gap: 32,
-          }}
-        >
-          <div>
-            <span className="tag" style={{ color: '#fb8c00' }}>Manufacturing</span>
-            <h1 className="ct-h1">
-              PRECISION IN
-              <br />
-              <em>EVERY PROCESS.</em>
-            </h1>
-            <p className="lead" style={{ color: '#cbd5e1', maxWidth: 600 }}>
-              We aim for process discipline, consistent products and continuous improvement, with customer satisfaction as the measure.
-            </p>
-          </div>
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <tin-fill
-              src="/tin.webp"
-              track="#mfg-process"
-              style={{
-                display: 'block',
-                width: '100%',
-                maxWidth: 300,
-                minHeight: 300,
-                filter: 'drop-shadow(0 20px 45px rgba(251, 140, 0, 0.28))',
-              }}
-            />
-          </div>
+        <div className="wrap" style={{ position: 'relative' }}>
+          <span className="tag" style={{ color: '#fb8c00' }}>Manufacturing</span>
+          <h1 className="ct-h1">
+            PRECISION IN
+            <br />
+            <em>EVERY PROCESS.</em>
+          </h1>
+          <p className="lead" style={{ color: '#cbd5e1', maxWidth: 600 }}>
+            We aim for process discipline, consistent products and continuous improvement, with customer satisfaction as the measure.
+          </p>
         </div>
         <div className="hero2-wave" aria-hidden="true">
           <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
