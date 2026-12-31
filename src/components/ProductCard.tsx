@@ -34,6 +34,27 @@ export const Img = ({ p, big }: { p: Product; big?: boolean }) => {
 
   return (
     <div className="card-img-wrap">
+      {p.badge && (
+        <span
+          style={{
+            position: 'absolute',
+            top: 10,
+            left: 10,
+            zIndex: 2,
+            padding: '4px 10px',
+            borderRadius: 999,
+            background: 'linear-gradient(135deg, #fb8c00 0%, #e53935 100%)',
+            color: '#ffffff',
+            fontSize: '0.68rem',
+            fontWeight: 800,
+            letterSpacing: '0.04em',
+            textTransform: 'uppercase',
+            boxShadow: '0 4px 12px rgba(229, 57, 53, 0.28)',
+          }}
+        >
+          {p.badge}
+        </span>
+      )}
       <img
         src={images[idx]}
         alt={`${p.name}${hasCarousel ? ` - view ${idx + 1}` : ''}`}

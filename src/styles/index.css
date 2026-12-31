@@ -556,24 +556,25 @@ small {
   overflow: hidden;
   position: relative;
   background: #ffffff;
+  padding: 6px;
 }
 
 .pimg {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   object-fit: contain;
-  padding: 10px;
+  padding: 4px;
   display: block;
-  background: #ffffff;
+  mix-blend-mode: multiply;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .card:hover .pimg {
-  transform: scale(1.06);
+  transform: scale(1.09) translateY(-4px);
 }
 
 .cbody {
-  padding: 20px;
+  padding: 16px 18px 18px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -4226,4 +4227,139 @@ label {
 
 .top:not(.scrolled)::after {
   opacity: 0 !important;
+}
+
+/* Responsive Scroll-Linked Journey Timeline */
+.jt-wrap {
+  position: relative;
+  margin-top: 34px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.jt-track-h {
+  position: absolute;
+  top: 28px;
+  left: 8%;
+  right: 8%;
+  height: 4px;
+  border-radius: 999;
+  background: rgba(12, 29, 66, 0.1);
+  z-index: 0;
+}
+
+.jt-fill-h {
+  height: 100%;
+  border-radius: 999;
+  background: linear-gradient(90deg, #e53935, #fb8c00, #00acc1, #1e88e5, #8e24aa);
+  transition: width 0.12s linear;
+}
+
+.jt-track-v {
+  display: none;
+}
+
+.jt-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  opacity: 0.35;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jt-item.on {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.jt-dot {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid #f4f7fb;
+  flex-shrink: 0;
+  transition: all 0.35s ease;
+}
+
+.jt-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.jt-yr {
+  margin-top: 12px;
+  padding: 3px 12px;
+  border-radius: 999;
+  background: #0c1d42;
+  color: #fdd835;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.jt-title {
+  margin-top: 8px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #0c1d42;
+  line-height: 1.3;
+}
+
+@media (max-width: 768px) {
+  .jt-wrap {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-left: 8px;
+  }
+
+  .jt-track-h {
+    display: none;
+  }
+
+  .jt-track-v {
+    display: block;
+    position: absolute;
+    left: 34px;
+    top: 28px;
+    bottom: 28px;
+    width: 4px;
+    border-radius: 999;
+    background: rgba(12, 29, 66, 0.1);
+    z-index: 0;
+  }
+
+  .jt-fill-v {
+    width: 100%;
+    border-radius: 999;
+    background: linear-gradient(180deg, #e53935, #fb8c00, #00acc1, #1e88e5, #8e24aa);
+    transition: height 0.12s linear;
+  }
+
+  .jt-item {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: 16px;
+  }
+
+  .jt-meta {
+    align-items: flex-start;
+  }
+
+  .jt-yr {
+    margin-top: 0;
+  }
+
+  .jt-title {
+    margin-top: 6px;
+  }
 }

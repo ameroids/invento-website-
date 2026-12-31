@@ -14,11 +14,304 @@ declare global {
 import { Link } from 'react-router-dom'
 import AboutHeroCanvas from '../components/AboutHeroCanvas'
 import DiscoveringLiquids from '../components/DiscoveringLiquids'
-import { ShieldCheck, Sparkles, Users, Factory, ArrowRight } from 'lucide-react'
+import { ShieldCheck, Sparkles, Users, Factory, ArrowRight, Target, Building2, Layers, MapPin, Map, Truck, Store, Droplets, PaintRoller, Shield, FlaskConical, Rocket } from 'lucide-react'
 import { SITE } from '../data/categories'
 import { Customer } from '../data/products'
 import { waLink, generalMessage } from '../utils/whatsapp'
 const Page = ({ t, children }: { t: string; children: React.ReactNode }) => { document.title = `${t} | INVENTO Coats`; return <div className="wrap sec info"><h1 className="h1s">{t}</h1>{children}</div> }
+const RINGS = [
+  { key: 'prod', num: '10M+', label: 'Litres Annual Production', pct: 0.92, color: '#fb8c00' },
+  { key: 'dealers', num: '10,000+', label: 'Retail Dealers', pct: 0.86, color: '#d81b60' },
+  { key: 'dist', num: '60+', label: 'Districts Covered', pct: 0.78, color: '#1e88e5' },
+  { key: 'cats', num: '26', label: 'Product Categories', pct: 0.7, color: '#43a047' },
+  { key: 'distrib', num: '25+', label: 'Authorized Distributors', pct: 0.62, color: '#8e24aa' },
+  { key: 'states', num: '6+', label: 'States Presence', pct: 0.54, color: '#00acc1' },
+  { key: 'mfg', num: '3', label: 'Mfg. Facilities', pct: 0.44, color: '#fdd835' },
+]
+
+function FactsFigures() {
+  const ref = useRef<HTMLElement>(null)
+  const [inView, setInView] = useState(false)
+  const [activeKey, setActiveKey] = useState<string>('prod')
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true)
+          io.disconnect()
+        }
+      },
+      { threshold: 0.2 }
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  const active = RINGS.find((r) => r.key === activeKey) || RINGS[0]
+
+  return (
+    <section ref={ref} className="wrap sec" style={{ paddingTop: 10 }}>
+      <span className="tag">Facts &amp; Figures</span>
+      <h2>INVENTO at a Glance.</h2>
+
+      <div
+        style={{
+          marginTop: 22,
+          padding: '34px 30px',
+          borderRadius: 28,
+          background: 'radial-gradient(circle at 22% 50%, #162b5c 0%, #091530 62%, #060e20 100%)',
+          border: '1px solid rgba(255, 255, 255, 0.1)',
+          boxShadow: '0 24px 54px rgba(7, 17, 38, 0.22)',
+          color: '#f4f7fb',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+          alignItems: 'center',
+          gap: 36,
+        }}
+      >
+        {/* Interactive Concentric Paint-Arc Radial Chart */}
+        <div style={{ position: 'relative', width: '100%', maxWidth: 360, margin: '0 auto', aspectRatio: '1 / 1' }}>
+          <svg viewBox="0 0 360 360" style={{ width: '100%', height: '100%', transform: 'rotate(-90deg)' }}>
+            {RINGS.map((r, i) => {
+              const radius = 158 - i * 16
+              const circumference = 2 * Math.PI * radius
+              const isAct = activeKey === r.key
+              const dashOffset = inView ? circumference * (1 - r.pct) : circumference
+              return (
+                <g
+                  key={r.key}
+                  onMouseEnter={() => setActiveKey(r.key)}
+                  style={{ cursor: 'pointer' }}
+                >
+                  <circle
+                    cx="180"
+                    cy="180"
+                    r={radius}
+                    fill="none"
+                    stroke="rgba(255,255,255,0.08)"
+                    strokeWidth={isAct ? 11 : 8}
+                  />
+                  <circle
+                    cx="180"
+                    cy="180"
+                    r={radius}
+                    fill="none"
+                    stroke={r.color}
+                    strokeWidth={isAct ? 11 : 8}
+                    strokeLinecap="round"
+                    strokeDasharray={circumference}
+                    strokeDashoffset={dashOffset}
+                    opacity={isAct ? 1 : 0.6}
+                    style={{
+                      transition: `stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1) ${i * 90}ms, stroke-width 0.25s ease, opacity 0.25s ease`,
+                      filter: isAct ? `drop-shadow(0 0 10px ${r.color})` : 'none',
+                    }}
+                  />
+                </g>
+              )
+            })}
+          </svg>
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              pointerEvents: 'none',
+              textAlign: 'center',
+              padding: 36,
+            }}
+          >
+            <span
+              style={{
+                fontFamily: "'Cormorant Garamond', Georgia, serif",
+                fontSize: 'clamp(2.2rem, 4vw, 2.9rem)',
+                fontWeight: 800,
+                lineHeight: 1,
+                color: active.color,
+                transition: 'color 0.25s ease',
+              }}
+            >
+              {active.num}
+            </span>
+            <span
+              style={{
+                marginTop: 6,
+                fontSize: '0.72rem',
+                fontWeight: 700,
+                letterSpacing: '0.08em',
+                textTransform: 'uppercase',
+                color: '#cbd5e1',
+                maxWidth: 120,
+              }}
+            >
+              {active.label}
+            </span>
+          </div>
+        </div>
+
+        {/* Right Side: Interactive Legend + Core Pillars */}
+        <div>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 18 }}>
+            <span
+              style={{
+                padding: '6px 14px',
+                borderRadius: 999,
+                background: 'rgba(229, 57, 53, 0.16)',
+                border: '1px solid rgba(229, 57, 53, 0.45)',
+                color: '#ff8a80',
+                fontSize: '0.78rem',
+                fontWeight: 800,
+                letterSpacing: '0.04em',
+              }}
+            >
+              1 OBJECTIVE
+            </span>
+            <span
+              style={{
+                padding: '6px 14px',
+                borderRadius: 999,
+                background: 'rgba(251, 140, 0, 0.16)',
+                border: '1px solid rgba(251, 140, 0, 0.45)',
+                color: '#ffd180',
+                fontSize: '0.78rem',
+                fontWeight: 800,
+                letterSpacing: '0.04em',
+              }}
+            >
+              2 COMPANIES
+            </span>
+          </div>
+
+          <div style={{ display: 'grid', gap: 8 }}>
+            {RINGS.map((r) => {
+              const isAct = activeKey === r.key
+              return (
+                <button
+                  key={r.key}
+                  type="button"
+                  onMouseEnter={() => setActiveKey(r.key)}
+                  onClick={() => setActiveKey(r.key)}
+                  style={{
+                    width: '100%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 12,
+                    padding: '10px 14px',
+                    borderRadius: 14,
+                    border: `1px solid ${isAct ? r.color : 'rgba(255,255,255,0.08)'}`,
+                    background: isAct ? 'rgba(255,255,255,0.09)' : 'rgba(255,255,255,0.03)',
+                    color: '#f4f7fb',
+                    cursor: 'pointer',
+                    textAlign: 'left',
+                    transition: 'all 0.2s ease',
+                  }}
+                >
+                  <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <span
+                      style={{
+                        width: 10,
+                        height: 10,
+                        borderRadius: '50%',
+                        background: r.color,
+                        boxShadow: isAct ? `0 0 10px ${r.color}` : 'none',
+                      }}
+                    />
+                    <span style={{ fontSize: '0.88rem', fontWeight: 600, color: isAct ? '#ffffff' : '#cbd5e1' }}>
+                      {r.label}
+                    </span>
+                  </span>
+                  <span style={{ fontSize: '0.92rem', fontWeight: 800, color: isAct ? r.color : '#e2e8f0' }}>
+                    {r.num}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const TIMELINE = [
+  { yr: '2002', title: 'Foundation · Amravati', color: '#e53935', Icon: Factory },
+  { yr: '2008', title: 'Enamels & Wood Finishes', color: '#fb8c00', Icon: PaintRoller },
+  { yr: '2015', title: 'Waterproofing & Emulsions', color: '#00acc1', Icon: Shield },
+  { yr: '2022', title: 'THIN-OL® Pro-Line', color: '#1e88e5', Icon: FlaskConical },
+  { yr: '2027', title: 'Pan-India Expansion', color: '#8e24aa', Icon: Rocket },
+]
+
+function JourneyTimeline() {
+  const ref = useRef<HTMLElement>(null)
+  const [progress, setProgress] = useState(0)
+
+  useEffect(() => {
+    const onScroll = () => {
+      const el = ref.current
+      if (!el) return
+      const rect = el.getBoundingClientRect()
+      const vh = window.innerHeight
+      const start = vh * 0.85
+      const end = vh * 0.25
+      const p = (start - rect.top) / (start - end + rect.height * 0.35)
+      setProgress(Math.max(0, Math.min(1, p)))
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+
+  return (
+    <section ref={ref} className="wrap sec" style={{ paddingTop: 10 }}>
+      <span className="tag">2002 – 2027 · Our Journey</span>
+      <h2>25 Years of Milestones.</h2>
+
+      <div className="jt-wrap">
+        <div className="jt-track-h" aria-hidden="true">
+          <div className="jt-fill-h" style={{ width: `${progress * 100}%` }} />
+        </div>
+        <div className="jt-track-v" aria-hidden="true">
+          <div className="jt-fill-v" style={{ height: `${progress * 100}%` }} />
+        </div>
+
+        {TIMELINE.map((m, i) => {
+          const threshold = i / (TIMELINE.length - 1)
+          const active = progress >= threshold - 0.08
+          const Icon = m.Icon
+          return (
+            <div key={m.yr} className={`jt-item ${active ? 'on' : ''}`}>
+              <div
+                className="jt-dot"
+                style={{
+                  background: active ? m.color : '#e2e8f0',
+                  boxShadow: active ? `0 10px 24px ${m.color}44` : 'none',
+                }}
+              >
+                <Icon size={22} />
+              </div>
+              <div className="jt-meta">
+                <span className="jt-yr">{m.yr}</span>
+                <div className="jt-title">{m.title}</div>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
 export const About = () => {
   document.title = 'About INVENTO | INVENTO Coats'
   const [actPanel, setActPanel] = useState(0)
@@ -84,54 +377,113 @@ export const About = () => {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-            gap: 16,
-            marginTop: 22,
+            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gap: 18,
+            marginTop: 24,
           }}
         >
-          {values.map((v) => (
-            <div
-              key={v.n}
-              className="ab-val-card"
-              style={{
-                padding: '20px 18px',
-                borderRadius: 18,
-                background: '#ffffff',
-                border: '1px solid rgba(12, 29, 66, 0.1)',
-                borderTop: `4px solid ${v.color}`,
-                boxShadow: '0 8px 22px rgba(12, 29, 66, 0.05)',
-              }}
-            >
-              <span style={{ fontSize: '0.78rem', fontWeight: 800, color: v.color, letterSpacing: '0.08em' }}>
-                {v.n}
-              </span>
-              <h3 style={{ margin: '6px 0 6px', fontSize: '1.1rem', color: '#0c1d42' }}>{v.title}</h3>
-              <p className="mut" style={{ margin: 0, fontSize: '0.88rem', lineHeight: 1.55 }}>{v.desc}</p>
-            </div>
-          ))}
+          {values.map((v, i) => {
+            const Icon = [ShieldCheck, Sparkles, Users, Factory][i] || ShieldCheck
+            return (
+              <div
+                key={v.n}
+                className="ab-val-card"
+                style={{
+                  position: 'relative',
+                  overflow: 'hidden',
+                  padding: '26px 22px',
+                  borderRadius: 24,
+                  background: `linear-gradient(145deg, ${v.color} 0%, #091530 135%)`,
+                  color: '#ffffff',
+                  boxShadow: `0 16px 34px ${v.color}33`,
+                  minHeight: 196,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                }}
+              >
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: 'absolute',
+                    right: 12,
+                    top: -12,
+                    fontFamily: "'Cormorant Garamond', Georgia, serif",
+                    fontSize: '5.5rem',
+                    fontWeight: 900,
+                    lineHeight: 1,
+                    color: 'rgba(255, 255, 255, 0.14)',
+                    pointerEvents: 'none',
+                    userSelect: 'none',
+                  }}
+                >
+                  {v.n}
+                </span>
+                <div
+                  style={{
+                    width: 44,
+                    height: 44,
+                    borderRadius: 14,
+                    background: 'rgba(255, 255, 255, 0.2)',
+                    backdropFilter: 'blur(6px)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <Icon size={22} color="#ffffff" />
+                </div>
+                <div style={{ marginTop: 18, position: 'relative', zIndex: 1 }}>
+                  <h3 style={{ margin: '0 0 6px', fontSize: '1.2rem', color: '#ffffff' }}>{v.title}</h3>
+                  <p style={{ margin: 0, fontSize: '0.88rem', lineHeight: 1.5, color: 'rgba(255,255,255,0.88)' }}>
+                    {v.desc}
+                  </p>
+                </div>
+              </div>
+            )
+          })}
         </div>
       </section>
 
-      <section className="wrap sec" style={{ textAlign: 'center', paddingTop: 10 }}>
-        <span className="tag">Founder</span>
-        <h2>The mind behind INVENTO.</h2>
-        <div style={{ display: 'flex', justifyContent: 'center', marginTop: 26 }}>
-          {founders.map((f) => (
-            <div
-              key={f.name}
-              className="ab-val-card"
-              style={{
-                width: '100%',
-                maxWidth: 320,
-                borderRadius: 24,
-                overflow: 'hidden',
-                background: '#ffffff',
-                border: '1px solid rgba(12, 29, 66, 0.12)',
-                boxShadow: '0 18px 44px rgba(12, 29, 66, 0.1)',
-                textAlign: 'center',
-              }}
-            >
-              <div style={{ padding: 12, paddingBottom: 0 }}>
+      <section className="wrap sec" style={{ paddingTop: 10 }}>
+        <div style={{ textAlign: 'center', marginBottom: 28 }}>
+          <span className="tag">Founder</span>
+          <h2>The mind behind INVENTO.</h2>
+        </div>
+
+        {founders.map((f) => (
+          <div
+            key={f.name}
+            style={{
+              position: 'relative',
+              overflow: 'hidden',
+              maxWidth: 860,
+              margin: '0 auto',
+              padding: '32px',
+              borderRadius: 28,
+              background:
+                'radial-gradient(60% 90% at 15% 20%, rgba(251, 140, 0, 0.2), transparent 60%), radial-gradient(60% 90% at 90% 80%, rgba(0, 172, 193, 0.18), transparent 60%), linear-gradient(135deg, #071126 0%, #0d1c3d 60%, #162447 100%)',
+              border: '1px solid rgba(255, 255, 255, 0.12)',
+              boxShadow: '0 24px 54px rgba(7, 17, 38, 0.24)',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+              alignItems: 'center',
+              gap: 32,
+              color: '#f4f7fb',
+            }}
+          >
+            {/* Gradient-framed Portrait */}
+            <div style={{ display: 'flex', justifyContent: 'center' }}>
+              <div
+                style={{
+                  padding: 4,
+                  borderRadius: 24,
+                  background: 'linear-gradient(135deg, #fb8c00 0%, #e53935 50%, #00acc1 100%)',
+                  boxShadow: '0 18px 40px rgba(0, 0, 0, 0.35)',
+                  maxWidth: 280,
+                  width: '100%',
+                }}
+              >
                 <img
                   src={f.img}
                   alt={f.name}
@@ -139,82 +491,93 @@ export const About = () => {
                   decoding="sync"
                   style={{
                     width: '100%',
-                    height: 'auto',
-                    maxHeight: 340,
+                    aspectRatio: '4 / 5',
                     objectFit: 'cover',
                     objectPosition: '50% 15%',
-                    borderRadius: 16,
+                    borderRadius: 20,
                     display: 'block',
                   }}
                 />
               </div>
-              <div style={{ padding: '18px 20px 22px' }}>
-                <div style={{ fontWeight: 800, fontSize: '1.15rem', color: '#0c1d42' }}>{f.name}</div>
-                <div style={{ fontSize: '0.86rem', color: '#64748b', marginTop: 4 }}>{f.role}</div>
-              </div>
             </div>
-          ))}
-        </div>
-      </section>
 
-      <section className="wrap sec" style={{ paddingTop: 10 }}>
-        <span className="tag">2002 – 2027 · Our Journey</span>
-        <h2>25 Years of GOPI INDUSTRIES — Milestones Achieved.</h2>
-        <p className="lead" style={{ maxWidth: 680 }}>
-          From a focused regional unit in Amravati to a full-spectrum coatings manufacturer, every step has been built on formulation discipline and dealer trust.
-        </p>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-            gap: 16,
-            marginTop: 22,
-          }}
-        >
-          {[
-            { yr: '2002', color: '#e53935', title: 'Foundation in Amravati', desc: 'GOPI INDUSTRIES established at MIDC Area, Amravati with a focus on high-purity thinners and industrial solvents.' },
-            { yr: '2008', color: '#fb8c00', title: 'Enamels & Wood Finishes', desc: 'Expanded into synthetic enamels, oil primers, and A-1 French Polish for regional dealers and contractors.' },
-            { yr: '2015', color: '#00acc1', title: 'Architectural & Waterproofing', desc: 'Launched acrylic emulsions, distempers, wall putty, and elastomeric waterproofing solutions.' },
-            { yr: '2022', color: '#1e88e5', title: 'THIN-OL® & Pro-Line Series', desc: 'Introduced THIN-OL® ICM+ and Gloss Enhancer™ technology—setting a new benchmark for low-odour thinning.' },
-            { yr: '2027', color: '#8e24aa', title: 'INVENTO Coats Pan-India', desc: 'Scaling THINOL GREEN™ and the 27+ product INVENTO universe across industrial and architectural markets.' },
-          ].map((m) => (
-            <div
-              key={m.yr}
-              className="ab-val-card"
-              style={{
-                padding: '22px 18px',
-                borderRadius: 18,
-                background: '#ffffff',
-                border: '1px solid rgba(12, 29, 66, 0.1)',
-                borderTop: `4px solid ${m.color}`,
-                boxShadow: '0 8px 24px rgba(12, 29, 66, 0.05)',
-              }}
-            >
+            {/* Founder Bio Spotlight */}
+            <div style={{ textAlign: 'left' }}>
               <span
                 style={{
                   display: 'inline-block',
-                  padding: '3px 10px',
+                  padding: '5px 14px',
                   borderRadius: 999,
-                  background: '#0c1d42',
-                  color: '#fdd835',
-                  fontSize: '0.78rem',
+                  background: 'rgba(251, 140, 0, 0.18)',
+                  border: '1px solid rgba(251, 140, 0, 0.45)',
+                  color: '#ffd180',
+                  fontSize: '0.72rem',
                   fontWeight: 800,
-                  marginBottom: 10,
+                  letterSpacing: '0.1em',
+                  textTransform: 'uppercase',
+                  marginBottom: 14,
                 }}
               >
-                {m.yr}
+                {f.role}
               </span>
-              <h3 style={{ margin: '0 0 6px', fontSize: '1.05rem', color: '#0c1d42' }}>{m.title}</h3>
-              <p className="mut" style={{ margin: 0, fontSize: '0.88rem', lineHeight: 1.55 }}>{m.desc}</p>
+              <h3
+                style={{
+                  margin: 0,
+                  fontFamily: "'Cormorant Garamond', Georgia, serif",
+                  fontSize: 'clamp(2rem, 4vw, 2.8rem)',
+                  fontWeight: 800,
+                  lineHeight: 1.05,
+                  color: '#ffffff',
+                }}
+              >
+                {f.name}
+              </h3>
+              <p
+                style={{
+                  margin: '14px 0 22px',
+                  fontSize: '0.98rem',
+                  lineHeight: 1.65,
+                  color: '#cbd5e1',
+                  fontStyle: 'italic',
+                }}
+              >
+                “One objective: process discipline, consistent quality, and coatings that earn dealer and painter trust—batch after batch.”
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                {['25+ Years Journey', 'GOPI INDUSTRIES', 'Amravati'].map((pill) => (
+                  <span
+                    key={pill}
+                    style={{
+                      padding: '6px 14px',
+                      borderRadius: 999,
+                      background: 'rgba(255, 255, 255, 0.08)',
+                      border: '1px solid rgba(255, 255, 255, 0.16)',
+                      color: '#f1f5f9',
+                      fontSize: '0.76rem',
+                      fontWeight: 700,
+                    }}
+                  >
+                    {pill}
+                  </span>
+                ))}
+              </div>
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </section>
+
+      <FactsFigures />
+      <JourneyTimeline />
 
       <section className="wrap sec">
         <div className="ab-made">
           <div className="ab-card">
-            <img src="/images/paints.jpg" alt="INVENTO Paints Manufacturing" className="ab-made-img" />
+            <img
+              src="/images/products/apple-infinity-enamel.jpg"
+              alt="INVENTO Paints Manufacturing"
+              className="ab-made-img"
+              style={{ objectFit: 'contain', background: '#ffffff' }}
+            />
             <h3 style={{ marginTop: 18 }}>Manufactured by {SITE.maker}</h3>
             <p className="mut" style={{ lineHeight: 1.7 }}>
               From high-opacity acrylic emulsions and functional wall paints to primers, wood finishes, and industrial thinners, every product reflects our commitment to process discipline.
@@ -347,13 +710,18 @@ export const Manufacturing = () => {
         <h2>Production, quality testing, packaging &amp; dispatching.</h2>
         <div className="mfg-gallery">
           {[
-            { img: '/images/paints.jpg', title: 'High-Speed Dispersion', sub: 'Automated mixing & tinting lines' },
-            { img: '/images/primers.jpg', title: 'Quality & Viscosity Lab', sub: 'Batch-to-batch shade & gloss checks' },
-            { img: '/images/thinners.jpg', title: 'Solvent & Thinner Blending', sub: 'Precision formulation for THIN-OL' },
-            { img: '/images/protection.jpg', title: 'Automated Packaging', sub: 'Sealed 900 ml, 1L, 4L & 20L packs' },
+            { img: '/images/products/apple-infinity-enamel.jpg', title: 'High-Speed Dispersion', sub: 'Automated mixing & tinting lines' },
+            { img: '/images/products/universal-white-primer.jpg', title: 'Quality & Viscosity Lab', sub: 'Batch-to-batch shade & gloss checks' },
+            { img: '/images/products/shine-ol-nc-thinner-white.jpg', title: 'Solvent & Thinner Blending', sub: 'Precision formulation for THIN-OL' },
+            { img: '/images/products/bombay-pu-thinner.jpg', title: 'Automated Packaging', sub: 'Sealed 900 ml, 1L, 4L & 20L packs' },
           ].map((g) => (
             <div key={g.title} className="mfg-gcard">
-              <img src={g.img} alt={g.title} loading="lazy" />
+              <img
+                src={g.img}
+                alt={g.title}
+                loading="lazy"
+                style={{ objectFit: 'contain', background: '#ffffff', padding: 8 }}
+              />
               <div className="mfg-gbody">
                 <h4>{g.title}</h4>
                 <p>{g.sub}</p>

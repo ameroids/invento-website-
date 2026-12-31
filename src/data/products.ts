@@ -14,6 +14,7 @@ export interface Product {
   price?: number
   availability?: 'in-stock' | 'on-request'
   featured?: boolean
+  badge?: string
   verified: boolean
   applications?: string[]
   usage?: string
@@ -260,7 +261,7 @@ export const products: Product[] = [
     productCode: 'APPLE-ENAMEL',
     description:
       'Premium quality oil-based synthetic enamels for metal, wood, and other surfaces. Delivers quick dry, better coverage, rich gloss & finish, and strong protection against rust, weather, and wear.',
-    image: '/images/paints.jpg',
+    image: '/images/products/apple-infinity-enamel.jpg',
     variants: [
       'White',
       'Ivory',
@@ -306,7 +307,7 @@ export const products: Product[] = [
     productCode: 'ENAMEL-GOLD',
     description:
       'Premium quality synthetic enamel delivering a brilliant gold finish with high metallic shine, excellent adhesion, smooth flow & leveling, and long-lasting durability.',
-    image: '/images/paints.jpg',
+    image: '/images/products/apple-enamel-gold.jpg',
     packSizes: ['100 ml (Gold Paste)', '200 ml', '500 ml', '1 Litre (Varnish)'],
     verified: true,
     applications: [
@@ -387,7 +388,7 @@ export const products: Product[] = [
     productCode: 'HAMMERTONE',
     description:
       'Premium decorative hammer finish featuring a quick-dry formula, distinct hammered texture, and excellent scratch resistance.',
-    image: '/images/paints.jpg',
+    image: '/images/products/apple-hammertone-finish.jpg',
     variants: ['Hammer Blue', 'Hammer Green', 'Hammer Ash Silver', 'Hammer Crimson Pink'],
     packSizes: ['1 Litre', '4 Litre', '20 Litre'],
     verified: true,
@@ -540,7 +541,7 @@ export const products: Product[] = [
     productCode: 'UNI-PRIMER',
     description:
       'A high-build oil-based primer / surfacer that provides a perfect base with superior adhesion, high filling power, easy sanding, and smooth finish.',
-    image: '/images/primers.jpg',
+    image: '/images/products/universal-white-primer.jpg',
     packSizes: ['200 ml', '500 ml', '1 Litre', '4 Litre', '20 Litre'],
     verified: true,
     applications: ['Priming wood and metal before enamel topcoats', 'Filling minor surface imperfections'],
@@ -564,7 +565,7 @@ export const products: Product[] = [
     productCode: 'RED-OXIDE',
     description:
       'A rust-inhibitive oil primer that protects metal surfaces from corrosion and enhances the life of topcoat systems. Quick drying and ideal for structural steel & metal.',
-    image: '/images/primers.jpg',
+    image: '/images/products/red-oxide-primer.jpg',
     packSizes: ['200 ml', '500 ml', '1 Litre', '4 Litre', '20 Litre'],
     verified: true,
     applications: ['Structural steel, gates, grills, and industrial fabrication', 'Anti-corrosive metal priming'],
@@ -588,7 +589,7 @@ export const products: Product[] = [
     productCode: 'BLACK-JAPAN',
     description:
       'A bituminous black enamel that provides excellent rust protection with a rich, glossy black finish. Weather and water resistant for metal, MS, and wood.',
-    image: '/images/primers.jpg',
+    image: '/images/products/black-japan-primer.jpg',
     packSizes: ['200 ml', '500 ml', '1 Litre', '4 Litre', '20 Litre'],
     verified: true,
     applications: ['Chassis, pipes, fencing, and moisture-exposed metal/wood', 'Protective glossy black coating'],
@@ -638,7 +639,7 @@ export const products: Product[] = [
     productCode: 'KNIFE-PUTTY',
     description:
       'Excellent for the metal industry. Provides strong adhesion, smooth metal finishing, and fills dents & scratches on metal fabrication, cabinets, and industrial components.',
-    image: '/images/primers.jpg',
+    image: '/images/products/apple-knife-putty-filler.jpg',
     packSizes: ['200 g', '500 g', '1 kg'],
     verified: true,
     applications: ['Filling dents, weld marks, and scratches on metal', 'Metal fabrication, cabinets, and industrial components'],
@@ -663,7 +664,7 @@ export const products: Product[] = [
     productCode: 'A1-FP',
     description:
       'Ready-to-use spirit polish offering single-coat high covering for an unmatched glass-like effect. Fast drying with excellent clarity, depth, and long-lasting shine.',
-    image: '/images/wood.jpg',
+    image: '/images/products/a1-french-polish.jpg',
     packSizes: ['200 ml', '450 ml', '900 ml', '4.5 Litre', '18 Litre'],
     featured: true,
     verified: true,
@@ -688,7 +689,7 @@ export const products: Product[] = [
     productCode: 'WOOD-COAT',
     description:
       'An affordable wood polish for routine furniture polishing, offering a smooth finish and dependable protection.',
-    image: '/images/wood.jpg',
+    image: '/images/products/wood-coat.jpg',
     packSizes: ['1 Litre'],
     verified: true,
     applications: ['Routine furniture polishing and maintenance', 'Economical wood finishing'],
@@ -711,7 +712,7 @@ export const products: Product[] = [
     productCode: 'SAND-SEALER',
     description:
       'Build the perfect foundation. Creates a smooth, uniform surface for superior adhesion and enhanced topcoat performance with excellent filling and easy sanding.',
-    image: '/images/wood.jpg',
+    image: '/images/products/apple-sanding-sealer.jpg',
     packSizes: ['1 Litre'],
     verified: true,
     applications: ['Sealing wood pores prior to melamine or NC topcoats', 'Interior furniture preparation'],
@@ -734,7 +735,7 @@ export const products: Product[] = [
     productCode: 'MELAMINE-GM',
     description:
       'Premium protection with an elegant finish. A durable melamine coating delivering excellent hardness, scratch resistance, chemical resistance, and smooth professional finish.',
-    image: '/images/products/apple-infinity-melamine.jpeg',
+    image: '/images/products/apple-infinity-melamine.jpg',
     variants: ['Glossy', 'Matt'],
     packSizes: ['1 Litre'],
     verified: true,
@@ -785,7 +786,7 @@ export const products: Product[] = [
     productCode: 'COOL-PLUS',
     description:
       'Heat reflecting roof coating providing up to 10°C reduction in roof surface temperature. Reflects solar heat, reduces indoor temperature, saves energy, and offers a long-lasting weather-resistant acrylic finish.',
-    image: '/images/protection.jpg',
+    image: '/images/products/apple-cool-plus.jpg',
     packSizes: ['1 kg', '5 kg', '10 kg', '20 kg'],
     featured: true,
     verified: true,
@@ -839,7 +840,8 @@ export const products: Product[] = [
     type: 'PU Thinner',
     productCode: 'BOMBAY-PU',
     description: 'High-purity Polyurethane (PU) thinner formulated for smooth spray flow, blush resistance, and crystal-clear wood & industrial PU finishes.',
-    image: '/images/thinners.jpg',
+    image: '/images/products/bombay-pu-thinner.jpg',
+    badge: 'Newly Launched',
     packSizes: ['500 ml', '1 Litre', '5 Litre', '20 Litre'],
     featured: true,
     verified: true,
@@ -858,7 +860,7 @@ export const products: Product[] = [
     type: 'Industrial Enamel',
     productCode: 'QD-IND',
     description: 'Fast-drying industrial enamels engineered for rapid handling, high gloss retention, and durable corrosion protection on machinery and fabricated steel.',
-    image: '/images/paints.jpg',
+    image: '/images/products/quick-dry-industrial-paints.jpg',
     packSizes: ['1 Litre', '4 Litre', '20 Litre'],
     featured: true,
     verified: true,

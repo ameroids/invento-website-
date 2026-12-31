@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, X, ShoppingBag, MessageCircle, Paintbrush } from 'lucide-react'
 import { useCart } from '../context/CartContext'
 import CartDrawer from './CartDrawer'
+import AmbientMusic from './AmbientMusic'
 import { SITE, categories } from '../data/categories'
 import { waLink, generalMessage } from '../utils/whatsapp'
 
@@ -92,6 +93,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
       <main>{children}</main>
       <CartDrawer />
+      <AmbientMusic />
 
       <a
         className="fab"
