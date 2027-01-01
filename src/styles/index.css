@@ -4363,3 +4363,89 @@ label {
     margin-top: 6px;
   }
 }
+
+/* Mobile-only product-first layout for THIN-OL showcase */
+@media (max-width: 768px) {
+  .prod-hero-thinol {
+    display: flex !important;
+    flex-direction: column;
+    padding: 20px 16px 24px !important;
+    gap: 14px !important;
+    text-align: center;
+  }
+
+  .prod-hero-thinol .pht-visual {
+    order: -1;
+    margin: 0 auto;
+    padding: 6px 0 2px;
+  }
+
+  .prod-hero-thinol .pht-visual img {
+    max-height: 240px !important;
+    width: auto !important;
+    margin: 0 auto;
+  }
+
+  .prod-hero-thinol .pht-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .prod-hero-thinol .pht-tabs {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 2px 4px;
+    justify-content: center;
+    gap: 6px !important;
+    scrollbar-width: none;
+    box-sizing: border-box;
+  }
+
+  .prod-hero-thinol .pht-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .prod-hero-thinol .pht-tabs button {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 0.66rem !important;
+    padding: 5px 9px !important;
+  }
+
+  .prod-hero-thinol .pht-badge,
+  .prod-hero-thinol .pht-copy p,
+  .prod-hero-thinol .pht-specs,
+  .prod-hero-thinol .pht-watermark {
+    display: none !important;
+  }
+
+  .prod-hero-thinol .pht-copy h2 {
+    font-size: 1.45rem !important;
+    margin: 2px 0 0 !important;
+  }
+
+  .prod-hero-thinol .row {
+    margin-top: 8px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: center;
+    gap: 8px !important;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .prod-hero-thinol .row .btn {
+    padding: 9px 12px !important;
+    font-size: 0.72rem !important;
+    white-space: nowrap;
+    flex: 0 1 auto;
+  }
+}

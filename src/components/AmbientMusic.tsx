@@ -14,6 +14,7 @@ export default function AmbientMusic() {
   const ctxRef = useRef<AudioContext | null>(null)
   const timerRef = useRef<number | null>(null)
   const chordIdxRef = useRef(0)
+  const userMutedRef = useRef(false)
 
   const playChord = useCallback((ctx: AudioContext) => {
     const now = ctx.currentTime
@@ -101,11 +102,10 @@ export default function AmbientMusic() {
   }, [playChord])
 
   useEffect(() => {
-    let muted = false
     void start()
 
     const unlock = () => {
-      if (!muted && !timerRef.current) {
+      if (!userMutedRef.current && !timerRef.current) {
         void start()
       }
     }
@@ -113,17 +113,26 @@ export default function AmbientMusic() {
     window.addEventListener('keydown', unlock, { passive: true })
 
     return () => {
-      muted = true
       window.removeEventListener('pointerdown', unlock)
       window.removeEventListener('keydown', unlock)
       stop()
     }
   }, [start, stop])
 
+  const handleToggle = () => {
+    if (playing) {
+      userMutedRef.current = true
+      stop()
+    } else {
+      userMutedRef.current = false
+      void start()
+    }
+  }
+
   return (
     <button
       type="button"
-      onClick={() => (playing ? stop() : void start())}
+      onClick={handleToggle}
       aria-label={playing ? 'Mute background music' : 'Play background music'}
       title={playing ? 'Mute music' : 'Play instrumental music'}
       style={{

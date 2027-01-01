@@ -710,17 +710,18 @@ export const Manufacturing = () => {
         <h2>Production, quality testing, packaging &amp; dispatching.</h2>
         <div className="mfg-gallery">
           {[
-            { img: '/images/products/apple-infinity-enamel.jpg', title: 'High-Speed Dispersion', sub: 'Automated mixing & tinting lines' },
-            { img: '/images/products/universal-white-primer.jpg', title: 'Quality & Viscosity Lab', sub: 'Batch-to-batch shade & gloss checks' },
-            { img: '/images/products/shine-ol-nc-thinner-white.jpg', title: 'Solvent & Thinner Blending', sub: 'Precision formulation for THIN-OL' },
-            { img: '/images/products/bombay-pu-thinner.jpg', title: 'Automated Packaging', sub: 'Sealed 900 ml, 1L, 4L & 20L packs' },
+            { img: '/images/facility/mto-repacking-station.jpg', title: 'MTO Repacking & Filling', sub: 'Dedicated solvent drum filling & packing line' },
+            { img: '/images/facility/unit-entrance.jpg', title: 'GOPI INDUSTRIES Entrance', sub: 'Main office & welcome facade, Amravati' },
+            { img: '/images/facility/unit-exterior.jpg', title: 'Manufacturing Campus', sub: 'MIDC Area facility surrounded by greenery' },
+            { img: '/images/facility/invento-office.jpg', title: 'INVENTO Brand Studio', sub: 'Executive cabin & client meeting lounge' },
+            { img: '/images/facility/reception-wall.jpg', title: 'Reception & Showcase Wall', sub: 'Complete range of INVENTO & Apple products' },
           ].map((g) => (
             <div key={g.title} className="mfg-gcard">
               <img
                 src={g.img}
                 alt={g.title}
                 loading="lazy"
-                style={{ objectFit: 'contain', background: '#ffffff', padding: 8 }}
+                style={{ objectFit: 'cover', background: '#f4f7fb' }}
               />
               <div className="mfg-gbody">
                 <h4>{g.title}</h4>
